@@ -1,0 +1,20 @@
+﻿v0.6.0: real docking scores; withdraw the posterior-shortlist result
+
+Adds the posterior shortlist, a literature-calibrated cost ladder, and
+target-level budget allocation -- then tests them on measured AutoDock Vina
+scores (Enamine vs AmpC, published with MolPAL, Graff et al., Chem Sci 2021).
+
+- active learning beats random 4.1x (0.261 vs 0.063): the floor holds
+- the posterior-shortlist gain does NOT survive: +0.003 at p=0.24, against
+  +0.065 at p=1.6e-08 on synthetic data. Withdrawn; sections marked, not
+  deleted
+- recall still falls as budget rises (0.050 vs 0.058), so that one is not a
+  simulator artefact and remains unexplained
+
+Co-folding priced from published 2026 throughput at 68 docking runs, not 8;
+the synthetic ladder is byte-identical with a test asserting it. Vina
+quantises to 0.1 kcal/mol, so recall_at_tie_aware replaces a metric that was
+partly scoring arbitrary tie-breaks. The phase-dependent experiment answers
+no. Site adds English, German and Turkish with per-panel explanations.
+
+Tests 39 -> 99, plus 38 browser checks.

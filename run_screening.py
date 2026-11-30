@@ -41,12 +41,24 @@ def main() -> None:
     ap.add_argument("--diversity", type=float, default=None,
                     help="override the planner's diversity weight (0 = plain top-k)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--cost-model", default="synthetic",
+                    choices=["synthetic", "literature"],
+                    help="which calibration of the evaluator ladder to use")
+    ap.add_argument("--gpu-cpu-price-ratio", type=float, default=None)
+    ap.add_argument("--shortlist-policy", default="raw",
+                    choices=["raw", "posterior", "posterior_flat", "posterior_lcb"],
+                    help="how the compounds handed over at the end are chosen")
+    ap.add_argument("--score-every-shortlist-policy", action="store_true",
+                    help="also report recall under every policy (free: no campaign re-run)")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--stop-after-rounds", type=int, default=None)
     args = ap.parse_args()
 
     objective = VirtualScreeningObjective(args.target, n_decoys=args.decoys)
-    ladder = ladder_for_target(args.target, DEFAULT_LADDER)
+    from src.cost_models import get_cost_model, ladder_for
+    ladder = ladder_for(args.target, args.cost_model, args.gpu_cpu_price_ratio)
+    model = get_cost_model(args.cost_model, args.gpu_cpu_price_ratio)
+    print(f"cost model: {model.name} -- {model.unit}")
     print(f"{objective.description} · library {len(objective.pool)} · "
           f"{int(objective.known_actives.sum())} known actives")
     print("evaluator ladder: " + ", ".join(
@@ -57,6 +69,9 @@ def main() -> None:
         n_rounds=args.rounds, top_k=args.top_k, seed=args.seed,
         reviewer=make_reviewer(args.reviewer), diversity=args.diversity,
         out_dir=args.out, resume=args.resume, stop_after_rounds=args.stop_after_rounds,
+        cost_model=args.cost_model, gpu_cpu_price_ratio=args.gpu_cpu_price_ratio,
+        shortlist_policy=args.shortlist_policy,
+        score_every_shortlist_policy=args.score_every_shortlist_policy,
     )
 
     m = result.metrics
@@ -65,6 +80,10 @@ def main() -> None:
     print(f"EF 1%        {m['ef_1pct']:.1f}        BEDROC20 {m['bedroc_20']:.3f}")
     print(f"cost spent   {m['cost_spent']:.1f} of {args.budget:g}")
     print(f"spend        {json.dumps(m['ledger']['by_evaluator'])}")
+    if m.get("by_shortlist_policy"):
+        print("\nshortlist policy comparison (same campaign, re-ranked -- nothing re-measured):")
+        for policy, stats in m["by_shortlist_policy"].items():
+            print(f"  {policy:16s} recall@{m['k']} {stats['recall_at_k']:.3f}")
     if result.overrides:
         print(f"vetoed       {len(result.overrides)} compounds by the reviewer")
     if args.out:

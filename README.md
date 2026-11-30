@@ -48,7 +48,8 @@ pip install -e ".[chem]"          # rdkit comes with the chem extra
 
 python run.py --planner heuristic --objective concrete          # box campaign
 python run_screening.py --target egfr --planner cascade         # screening campaign
-python tests/test_pipeline.py && python tests/test_screening.py # 39 tests
+for t in pipeline screening shortlist cost_models portfolio real_data; do \
+    python tests/test_$t.py; done                                 # 99 tests
 ```
 
 Everything runs offline. No API key, no network, no docking engine required.
@@ -220,8 +221,353 @@ from a model's posterior rather than from raw measurements, which this
 framework does not currently do. Reproduce with
 `python experiments/cost_sensitivity.py --seeds 3`.
 
-**What this means for the real project.** Three honest readings, and the choice
-between them needs real docking scores rather than this simulator:
+## Measured docking scores, and a result that did not survive them
+
+Everything in the sections below was found on `affinity_model` -- a documented
+function of descriptors and chemotype similarity. It was honest about being a
+model, and every number carried an asterisk.
+
+`src/real_data.py` removes the asterisk. It loads **real AutoDock Vina scores**:
+subsets of the Enamine library docked against AmpC beta-lactamase, published
+with MolPAL (Graff, Shakhnovich & Coley, *Chemical Science* 2021) -- the paper
+this project already cites as the proof that pool-based active learning works
+at scale.
+
+```bash
+python experiments/real_scores.py --seeds 6
+```
+
+### Ties, and why the metric had to change first
+
+AutoDock Vina reports to 0.1 kcal/mol. The synthetic landscapes are continuous.
+On the real set at k=10, **11 compounds share the cutoff score and only 1 falls
+inside the `argsort` top-10** -- so ten compounds exactly as good as the tenth
+best were being counted as misses. `recall_at_k` was partly measuring a coin
+flip the campaign never saw.
+
+`recall_at_tie_aware` scores a shortlist entry on whether it clears the k-th
+best true value. With no ties it is *identical* to the old metric -- there is a
+test asserting that over random shortlists -- so nothing already reported moves.
+Both are reported side by side so the gap is visible rather than silently
+corrected. This is the kind of thing that only shows up when you stop
+simulating.
+
+### Three questions, three different answers
+
+| question | synthetic | real (AmpC) |
+|---|---|---|
+| Does active learning beat random? | yes | **yes, 4.1x** (0.261 vs 0.063) |
+| Does the posterior shortlist help? | **+0.065, p = 1.6e-08** | **+0.003, p = 0.24** |
+| Does recall fall as budget rises? | yes, 0.058 | **yes, 0.050** |
+
+**The floor holds.** Docking-guided selection recovers four times as much of
+the true top-k as random selection on a measured landscape. If that had failed,
+most of this repository would have been worth deleting.
+
+**The posterior shortlist result did not survive.** On synthetic data
+`posterior_lcb` beat the raw rule by 0.065 at p = 1.6e-08 -- as clean as a
+result gets here. On real scores the same policy is +0.003 at p = 0.24, winning
+10 of 108 paired settings and *tying 94 of them*. The policies barely produce
+different shortlists on a real landscape.
+
+I am leaving the synthetic sections below as they were written, and marking them
+rather than deleting them, because the useful artefact is the pair: a result
+that looked established on a modelled landscape and evaporated on a measured
+one. The honest reading is that **the v0.5.0 claim was a property of the
+synthetic landscape's smoothness**, which lets a lucky reading travel further up
+a ranking than a quantised real score can. It should not be repeated as a
+finding.
+
+**The unexplained thing is now harder to dismiss.** Recall still falls as the
+budget rises on real data -- worst drop 0.050 at k=10, against 0.058 on
+synthetic. That one is not an artefact of the simulator. It is a property of
+ranking by noisy measurements under selection, it survives on measured docking
+scores, and it is still unexplained.
+
+### What is still simulated
+
+The **ladder**. This dataset has one column of docking scores, and one column
+cannot disagree with itself, so the cheap rungs are still degraded copies of the
+real one. That is why `method_selection` is **not** re-run on this data:
+comparing methods on a simulated disagreement, dressed in a real dataset's name,
+would look more real without being more real.
+
+So: questions about *which compound to measure* and *how to rank what was
+measured* now run against a real objective. Questions about *which method to
+use* do not. MF-PCBA, whose primary screen and confirmatory dose-response are a
+genuine two-rung ladder, is the right dataset for those and could not be reached
+from this environment -- `from_score_table` loads it in one call when it can be.
+
+---
+
+### The shortlist is a decision too, and it was the wrong one
+
+That second finding -- recall falling as the budget rises -- named a fix the
+framework did not implement: build the shortlist from a model's posterior
+rather than from raw measurements. `src/shortlist.py` implements it.
+
+In standardised units an evaluator of fidelity `rho` reports
+`y | z ~ N(rho*z, 1-rho^2)`, which read as evidence about the truth is a
+Gaussian observation of mean `y/rho` and precision `rho^2/(1-rho^2)`. A
+low-fidelity reading therefore carries little weight and an assay carries almost
+all of it, with no tuning constant anywhere. Pool every measurement a compound
+has, combine with a prior from the surrogate, and rank by the posterior.
+
+```bash
+python experiments/shortlist_policy.py --seeds 6
+python run_screening.py --target egfr --score-every-shortlist-policy
+```
+
+Every policy is scored on the **same campaigns** -- re-ranking evidence already
+paid for -- so no campaign is run twice and any difference is the decision rule
+and nothing else.
+
+| policy | mean recall | mean worst inversion |
+|---|---:|---:|
+| `raw` (the previous rule) | 0.455 | 0.058 |
+| `posterior` | 0.486 | 0.056 |
+| `posterior_flat` (ablation) | 0.455 | 0.058 |
+| `posterior_lcb` | **0.520** | **0.049** |
+
+`posterior` beat `raw` on 70 of 108 paired settings and lost on 8, Wilcoxon
+**p = 1.6e-08**. Three recall points for no extra compute, from reading the
+measurements you already have more carefully.
+
+**But it did not fix what it was written to fix.** The worst inversion went
+0.058 to 0.056, which is nothing. Half the diagnosis held, and it was the less
+interesting half: shrinking a lucky reading toward the model only helps if the
+model is right, and the model is fitted on the same measurements -- at a higher
+budget it is fitted on *more* mediocre compounds, not better ones. Whatever
+makes recall fall as the budget rises survives the correction. That is left
+named and unexplained rather than quietly dropped.
+
+**The best policy was not the hypothesis.** `posterior_lcb` -- posterior mean
+*minus one standard deviation* -- scores 0.520 and has the lowest inversion of
+any policy.
+
+> **Superseded.** This did not replicate on measured docking scores: +0.003 at
+> p = 0.24, against +0.065 at p = 1.6e-08 here. See the real-data section above.
+> Kept as written because the pair is the useful artefact. A compound with one lucky high reading has a wide posterior, so the
+penalty lands hardest exactly where the bias lives. Handing a chemist what is
+*reliably* good beats handing over what is *probably best*. That is a usable
+recommendation and it came out of an experiment aimed at something else.
+
+The ablation is worth stating plainly: with a single evaluator every reading
+shares one fidelity, so `posterior_flat` is a monotone transform of `raw` and
+scores identically -- which is a check on the arithmetic, not a result. The
+whole gain in that regime comes from the surrogate prior. The two separate only
+once a campaign mixes rungs.
+
+---
+
+## The cost ladder is now cited, not invented
+
+The weakest assumption in 0.4.0 was stated in its own README: *"if co-folding is
+three times the price of docking rather than eight, the arithmetic changes
+completely."* It is not three, and it is not eight.
+
+```bash
+python run_screening.py --target egfr --cost-model literature
+python experiments/method_selection.py --cost-model literature --seeds 6
+```
+
+`src/cost_models.py` holds two calibrations. `synthetic` is the original
+ladder, byte-identical -- asserted by a test, because every number already
+reported has to keep reproducing. `literature` prices each rung from published
+2026 measurements and records the source on the rung itself:
+
+| rung | synthetic | literature | measured |
+|---|---:|---:|---|
+| `retrieval` | 0.002 | 0.002 | DrugCLIP: pre-encode once, then a matrix multiply |
+| `ml_score` | 0.05 | 0.01 | PyRMD2Dock: 672 classifiers screened ~46M compounds |
+| `docking` | 1.0 | 1.0 | EXSCALATE: 2.2k ligands/sec/node |
+| `cofolding` | 8.0 | **68.0** | Boltz-2: ~74-100 s/ligand on one GPU, ~1,000 ligands/day |
+| `assay` | 400 | 2000 | PyRMD2Dock CD28: 150 compounds purchased, 12 hits |
+
+`GPU_CPU_PRICE_RATIO` (default 4) is exposed rather than buried, because it is
+the one number here a reader may reasonably disagree with and the conclusion
+moves with it.
+
+**The part that is not just a bigger number.** Re-pricing co-folding upward only
+makes an existing negative more negative. The more interesting thing the 2026
+benchmarks show is that co-folding's accuracy is not a per-target lottery -- it
+is structured by *what you point it at*. Strong within a congeneric hit-to-lead
+series (Pearson R around 0.66 on an FEP+ subset, competitive with ABFE on
+OpenFE). Weak on diverse ultra-large hit lists -- the ULVSH benchmark, 943
+compounds from ten campaigns, 427 confirmed binders against 516 non-binders, all
+assayed. Fails outright when asked which of several targets a ligand prefers.
+Classical docking has roughly the opposite shape: usable enrichment over a
+diverse library, poor at ranking close analogues.
+
+So a rung's fidelity may now depend on the **chemical homogeneity of the batch**
+it is measuring, which the campaign computes and passes down. Co-folding
+improves on a focused series; docking degrades slightly within one. That turns
+method selection into a *phase* decision -- explore broadly early, refine within
+a series late -- which is a sharper and more testable version of the premise
+than the one this project started with, because it names what the choice depends
+on.
+
+Honesty about what that is: the costs are measurements and are cited. The
+*shape* of the fidelity response is a model of a published pattern, not a
+measured curve -- nobody has published fidelity as a function of batch
+homogeneity, and this interpolates between endpoints measured on different
+benchmarks. The slopes are zero in the synthetic ladder, so nothing moves unless
+asked, and any result that depends on them can be identified as depending on
+them.
+
+### The phase question, finally asked — and answered no
+
+v0.5.0 built the mechanism for this and never ran the experiment. `phase_dependent.py`
+runs it: dock broadly, then spend the tail of the budget co-folding a small,
+focused batch of analogues around the best thing found — the regime the 2026
+benchmarks say co-folding is actually strong in.
+
+Four strategies, 4 landscapes x 6 paired seeds x 2 GPU:CPU price ratios. The
+control is the point: `switch_late_flat` is the identical strategy with the
+ladder's fidelity slopes turned off, which separates "the expensive method is
+better here" from "concentrating late spend on analogues is better".
+
+| strategy | recall @ 17x | recall @ 68x | co-folded compounds |
+|---|---:|---:|---:|
+| `all_docking` | 0.545 | 0.538 | 0 |
+| `switch_late` | 0.547 | 0.547 | 20 / 5 |
+| `switch_late_flat` | 0.522 | 0.523 | 20 / 5 |
+| `all_cofolding` | 0.034 | 0.007 | 58 / 14 |
+
+**No.** At the cheaper price it is +0.002 (p = 0.32). At the expensive one it is
++0.008 with p = 0.038 — statistically significant and far below the 0.01 this
+repository treats as material, winning 5 of 24 paired runs with the rest ties,
+which is exactly how a signed-rank test finds significance in an effect nobody
+would act on. Reported as a null.
+
+This was the last place the premise had to win. Even where the expensive method
+is at its strongest and the batch is as focused as the campaign can make it, the
+compounds it cannot afford to measure outweigh the accuracy it buys.
+
+The control is worth reading too: `switch_late` beats `switch_late_flat` by
++0.025 and +0.023 — so what little the strategy gains comes from the **modelled**
+fidelity slopes, the one uncited part of the ladder, and not from a measurement.
+That is a hypothesis the ladder encodes, not evidence for it.
+
+### The result: the negative survives, and strengthens
+
+The whole experiment re-run over 12 landscapes x 5 strategies x 6 paired seeds,
+changing nothing but the ladder:
+
+| strategy | synthetic | literature | change |
+|---|---:|---:|---:|
+| `always_docking` | 0.504 | **0.467** | -0.037 |
+| `cascade` | 0.379 | 0.381 | +0.002 |
+| `always_cofolding` | 0.073 | **0.014** | -0.059 |
+| `bandit` | 0.059 | 0.047 | -0.012 |
+| `always_ml_score` | 0.010 | 0.010 | 0.000 |
+
+One fixed method is still best on **all twelve** landscapes under both ladders,
+and no adaptive strategy beat the best fixed method anywhere at p < 0.05 under
+either. The recalibration was done hoping for the opposite; the README's own
+hedge was that the cost model might be wrong in the direction that would rescue
+the premise. **It was wrong in the other direction.** At 68 docking runs a
+compound, co-folding can barely measure anything inside the budget, so a metric
+built on covering a shortlist has nothing to score it with.
+
+**What it does change is where the question lives.** `cascade` is almost
+unmoved (0.379 to 0.381) because it spends most of its budget on docking either
+way. "Which method for this target" is now settled at these prices -- docking,
+everywhere. The live question is whether an expensive method can earn its place
+on a **small, focused batch late in a campaign**, which is the regime the 2026
+benchmarks say co-folding is actually good in, and which the phase-dependent
+fidelity exists to make testable. **That experiment is not run here**, and it is
+the first thing to do next.
+
+Full side-by-side in [`examples/cost_model_comparison.md`](examples/cost_model_comparison.md).
+
+---
+
+## Which target should the budget go to at all?
+
+Every decision above happens inside one campaign. A lab faces an earlier one.
+
+A target-discovery pipeline does not nominate one protein. The Hayat lab's
+NephroAIX knowledge graph -- 2.1 million associations over 170k nodes, with
+single-cell transcriptomics from ~300k cells projected onto it -- reports around
+1,900 disease-associated sub-networks and the targets implicated by them. Nobody
+docks a library against 1,900 targets. Something chooses, and today that choice
+is made once, by hand, before any screening evidence exists.
+
+But screening evidence arrives continuously. Three rounds in, you know something
+you did not know when you chose: whether anything is there.
+
+```bash
+python experiments/portfolio_allocation.py --seeds 6
+```
+
+`src/portfolio.py` makes **targets** the arms. Four allocators, with
+within-target planning held identical across all of them so a win cannot come
+from somewhere else:
+
+| allocator | decides |
+|---|---|
+| `uniform` | split the budget evenly -- a strong floor, not a strawman |
+| `greedy_prior` | everything to the top-ranked target: a nomination ranking taken at face value |
+| `bandit_target` | UCB1 over targets, warm-started from the prior |
+| `hit_seeking` | move on once a target has produced a confirmed hit |
+
+Each target carries a prior standing in for expression specificity,
+druggability and known-ligand density, generated with a **stated correlation to
+its true yield** -- because that correlation is the experiment, not a detail of
+it. At 1.0 the prior is an oracle and `greedy_prior` must win; at 0.0 it is
+noise and only in-campaign evidence can help. A real nomination pipeline sits
+in between. Reporting a win without sweeping that parameter would be reporting
+a property of one arbitrary setting.
+
+The headline metric is **targets with at least one confirmed hit**: what a lab
+with many candidates and one budget actually wants, as against depth on any
+single one. `greedy_prior` is in the comparison to show what that costs -- it
+can score well on total hits and badly on the metric that matters.
+
+### The result: an even split is very hard to beat
+
+**2 portfolio sizes x 3 prior correlations x 4 allocators x 6 paired seeds.**
+Targets with at least one confirmed hit, against `uniform`:
+
+| allocator | 4 targets | 9 targets | best single-target recall |
+|---|---:|---:|---:|
+| `uniform` | 4.00 | 8.50 | 0.53 |
+| `bandit_target` | 4.00 (+0.00) | 8.50 (+0.00) | 0.48 |
+| `hit_seeking` | 4.00 (+0.00) | 9.00 (+0.50, p=0.25) | 0.49 |
+| `greedy_prior` | **1.00 (-3.00, p=0.031)** | **1.00 (-7.50, p=0.031)** | **1.00** |
+
+**No adaptive allocator beat an even split at p < 0.05 anywhere.** Three of
+eighteen comparisons came out positive on the mean; none survived a signed-rank
+test. The closest is `hit_seeking` at nine targets -- +0.50 targets, p = 0.25 --
+which is the direction the premise predicts and is not a result at six seeds.
+Reported as a negative, the same way the method-selection experiment was.
+
+**The sharper finding is the one nobody was looking for.** `greedy_prior` --
+take the nomination ranking at face value and screen the top target -- is the
+worst policy tested by a wide margin, **and it stays worst at prior correlation
+0.9, where the ranking is nearly an oracle**. Accuracy is not the problem. The
+objective is. A budget spent entirely on the best target finds hits on one
+target; a lab holding a list of candidates wanted to know about more than one.
+`greedy_prior` has the best single-target recall in every single block (1.00)
+and the worst coverage in every single block. It wins what it optimises and
+loses what was asked for.
+
+That is actionable without building an allocator at all: **if the goal is
+coverage across nominated targets, a nomination ranking should not be used as a
+spending policy, even when it is good.** Decide how many targets to cover
+first; let the ranking choose which ones.
+
+Where to look next is named rather than guessed: the only regime where an even
+split can run out of rounds is more targets per unit of budget -- which is the
+regime a real nomination pipeline is in, with a shortlist of hundreds rather
+than nine.
+
+**What this means for the real project.** Three honest readings. Reading 1 has
+since been **tested and ruled out** -- see the literature-calibrated ladder
+below: the real cost ratio is 68x, not 3x, and the negative strengthens.
+Readings 2 and 3 still stand, and choosing between them needs real docking
+scores rather than this simulator:
 
 1. The premise may hold in reality and not here, because this cost model is
    invented. If co-folding is three times the price of docking rather than
@@ -241,12 +587,26 @@ target**, with a Wilcoxon signed-rank test and a bootstrap confidence interval,
 and states plainly whether the best fixed method was the same one everywhere. If
 it was, the orchestration layer is unnecessary here and the report says so.
 
-### Two more experiments that can fail
+### Eight experiments that can fail
 
 ```bash
 python experiments/llm_ablation.py --seeds 6       # needs a key once, then replays free
 python experiments/diversity_ablation.py --seeds 8
 ```
+
+**Does the posterior shortlist help?** `shortlist_policy.py`, above. Four
+ranking rules on identical campaigns, nothing measured twice. Answered yes on
+synthetic data and **no** on measured docking scores -- see `real_scores.py`.
+
+**Does any of it hold on real data?** `real_scores.py`, above. Measured
+AutoDock Vina output, three questions, three different answers.
+
+**Can an expensive method earn its place late in a campaign?**
+`phase_dependent.py` -- the question the literature ladder was built to ask,
+with a control that turns the modelled part of the ladder off.
+
+**Does choosing the target beat splitting the budget?** `portfolio_allocation.py`,
+above, swept over how well the prior predicts yield.
 
 **Is the LLM planner reading the state?** It runs the same campaigns three ways:
 the planner sees the true state, a shuffled state (same fields, permuted
@@ -407,6 +767,16 @@ Stated plainly, because the benchmarks here are small:
   loop is reached; nothing here does that yet.
 - The browser docking engine handles one pocket and a rigid ligand. It is a
   demonstration, not a screening tool.
+- The posterior shortlist refits a surrogate over everything measured, once, at
+  the end of a campaign. Cheap beside the measurements it re-ranks; past tens of
+  thousands of compounds it wants the same `ensemble_mlp` treatment as the loop.
+- `portfolio.py` runs its targets in one process, sequentially. The real version
+  is one SLURM job per target with the allocator reading their checkpoints --
+  which the existing checkpoint/resume machinery supports and nothing here yet
+  wires together.
+- Nothing in the portfolio layer reads an actual knowledge graph. The priors are
+  generated with a stated correlation to the truth, which is the right way to
+  *test* an allocator and no substitute for connecting one.
 
 ---
 
@@ -423,16 +793,25 @@ src/
   surrogate.py            random forest / GP / ensemble MLP, all fidelity-weighted
   acquisition.py          UCB, EI, greedy, explore + cost-aware variants
   planners.py             random / classical BO / heuristic / cascade / bandit / LLM
+  shortlist.py            posterior over the truth; four ways to pick what to hand over
+  cost_models.py          synthetic vs literature-calibrated ladders, with sources
+  portfolio.py            targets as arms: one budget across many candidate targets
+  real_data.py            measured AutoDock Vina scores; the simulator's replacement
   human.py                reviewer channel: PAINS alerts, property triage, overrides
   campaign.py             the box campaign loop
   screening_campaign.py   the pool-based, cost-budgeted campaign loop
   benchmark.py            box benchmark with paired statistics
   screening_benchmark.py  screening benchmark: Wilcoxon + bootstrap + method selection
-experiments/              method selection, LLM ablation, diversity ablation
+experiments/              method selection, cost sensitivity, shortlist policy,
+                          portfolio allocation, real scores, phase dependence,
+                          LLM ablation, diversity ablation
 viewer/                   dock.js engine + docking_bench.html
+site/                     deployed page; decisions.js draws the decision panels,
+                          i18n.js carries English / German / Turkish and the
+                          "how to read this" explanations
 slurm/                    array job that exercises checkpoint/resume
-tools/                    viewer data export
-tests/                    39 tests
+tools/                    viewer + decision data export, browser tests
+tests/                    99 tests, plus 38 browser checks in real Chrome
 ```
 
 ## Licence

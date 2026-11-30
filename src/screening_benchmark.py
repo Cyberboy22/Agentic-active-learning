@@ -25,7 +25,6 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import wilcoxon
 
-from .evaluators import DEFAULT_LADDER, ladder_for_target
 from .objectives.screening import VirtualScreeningObjective
 from .screening_campaign import run_screening_campaign
 
@@ -49,6 +48,8 @@ def run_grid(targets: list[str], planners: list[str], seeds: int = 10,
              budget: float = 250.0, n_rounds: int = 16, n_decoys: int = 2500,
              top_k: int = 50, diversity: float | None = None,
              reviewer_kind: str = "none", planner_factory=None,
+             cost_model: str = "synthetic", gpu_cpu_price_ratio: float | None = None,
+             shortlist_policy: str = "raw",
              verbose: bool = True, log=print) -> list[ScreeningRecord]:
     """Every planner on every target across `seeds` paired seeds."""
     from .human import make_reviewer
@@ -56,7 +57,8 @@ def run_grid(targets: list[str], planners: list[str], seeds: int = 10,
     records: list[ScreeningRecord] = []
     for target in targets:
         objective = VirtualScreeningObjective(target, n_decoys=n_decoys)
-        ladder = ladder_for_target(target, DEFAULT_LADDER)
+        from .cost_models import ladder_for
+        ladder = ladder_for(target, cost_model, gpu_cpu_price_ratio)
         if verbose:
             fid = ", ".join(f"{e.name} {e.fidelity:.2f}" for e in ladder)
             log(f"\n=== {target}  library={len(objective.pool)}  "
@@ -70,6 +72,8 @@ def run_grid(targets: list[str], planners: list[str], seeds: int = 10,
                     planner_obj=obj,
                     budget=budget, n_rounds=n_rounds, top_k=top_k, seed=seed,
                     diversity=diversity, reviewer=make_reviewer(reviewer_kind),
+                    cost_model=cost_model, gpu_cpu_price_ratio=gpu_cpu_price_ratio,
+                    shortlist_policy=shortlist_policy,
                     verbose=False,
                 )
                 m = result.metrics

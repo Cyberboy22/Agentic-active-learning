@@ -1,0 +1,64 @@
+{
+  "name": "synthetic",
+  "unit": "abstract compute units, one docking run = 1.0",
+  "notes": "Hand-calibrated. Costs and fidelity ranges were chosen to make method selection a live question, not measured. Every number this repository reported before the literature model existed used this ladder.",
+  "citations": [],
+  "rungs": [
+    {
+      "name": "retrieval",
+      "cost": 0.002,
+      "fidelity": 0.45,
+      "confirms": false,
+      "fidelity_range": null,
+      "fidelity_slope": 0.0,
+      "source": "invented for this repository",
+      "measured": "nothing -- these are modelling choices"
+    },
+    {
+      "name": "ml_score",
+      "cost": 0.05,
+      "fidelity": 0.65,
+      "confirms": false,
+      "fidelity_range": null,
+      "fidelity_slope": 0.0,
+      "source": "invented for this repository",
+      "measured": "nothing -- these are modelling choices"
+    },
+    {
+      "name": "docking",
+      "cost": 1.0,
+      "fidelity": 0.85,
+      "confirms": true,
+      "fidelity_range": [
+        0.55,
+        0.92
+      ],
+      "fidelity_slope": 0.0,
+      "source": "invented for this repository",
+      "measured": "nothing -- these are modelling choices"
+    },
+    {
+      "name": "cofolding",
+      "cost": 8.0,
+      "fidelity": 0.75,
+      "confirms": true,
+      "fidelity_range": [
+        0.45,
+        0.97
+      ],
+      "fidelity_slope": 0.0,
+      "source": "invented for this repository",
+      "measured": "nothing -- these are modelling choices"
+    },
+    {
+      "name": "assay",
+      "cost": 400.0,
+      "fidelity": 1.0,
+      "confirms": true,
+      "fidelity_range": null,
+      "fidelity_slope": 0.0,
+      "source": "invented for this repository",
+      "measured": "nothing -- these are modelling choices"
+    }
+  ]
+}

@@ -36,6 +36,14 @@ def main() -> None:
     ap.add_argument("--rounds", type=int, default=16)
     ap.add_argument("--decoys", type=int, default=1500)
     ap.add_argument("--top-k", type=int, default=50)
+    ap.add_argument("--cost-model", default="synthetic",
+                    choices=["synthetic", "literature"],
+                    help="synthetic: the original hand-calibrated ladder. "
+                         "literature: costs and fidelities from published 2026 benchmarks.")
+    ap.add_argument("--gpu-cpu-price-ratio", type=float, default=None,
+                    help="price of a GPU-hour relative to a CPU-hour (literature model only)")
+    ap.add_argument("--shortlist-policy", default="raw",
+                    choices=["raw", "posterior", "posterior_flat", "posterior_lcb"])
     ap.add_argument("--out", default="examples/method_selection")
     ap.add_argument("--planners", nargs="+", default=[
         "always_docking", "always_cofolding", "always_ml_score",
@@ -48,10 +56,22 @@ def main() -> None:
     print(f"{len(targets)} landscapes x {len(args.planners)} strategies x {args.seeds} seeds "
           f"= {len(targets) * len(args.planners) * args.seeds} campaigns")
 
+    from src.cost_models import get_cost_model
+    model = get_cost_model(args.cost_model, args.gpu_cpu_price_ratio)
+    rungs = {r.name: r for r in model.rungs}
+    print(f"cost model: {model.name} -- co-folding costs "
+          f"{rungs['cofolding'].cost / rungs['docking'].cost:.1f} docking runs; "
+          f"shortlist policy: {args.shortlist_policy}")
+
     records = run_grid(targets, args.planners, seeds=args.seeds, budget=args.budget,
-                       n_rounds=args.rounds, n_decoys=args.decoys, top_k=args.top_k)
+                       n_rounds=args.rounds, n_decoys=args.decoys, top_k=args.top_k,
+                       cost_model=args.cost_model,
+                       gpu_cpu_price_ratio=args.gpu_cpu_price_ratio,
+                       shortlist_policy=args.shortlist_policy)
 
     out = save(records, args.out)
+    import json
+    (out / "cost_model.json").write_text(json.dumps(model.as_dict(), indent=2))
     report = summarise(records, adaptive=[p for p in args.planners if not p.startswith("always_")])
     (out / "report.md").write_text(report)
     print("\n" + report)

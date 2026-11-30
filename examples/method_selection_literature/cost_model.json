@@ -1,0 +1,78 @@
+{
+  "name": "literature(gpu_cpu=4)",
+  "unit": "docking runs; 1.0 = one Vina-class run ~= 5 CPU-seconds",
+  "notes": "Costs from published 2026 measurements; see per-rung sources. The fidelity *centres* are taken from reported benchmark performance. The fidelity *slopes* -- how a method's accuracy changes with the chemical homogeneity of the batch -- are a model of a published pattern, not a measured curve, and are the one part of this ladder that is an interpolation rather than a citation.",
+  "citations": [
+    "Boltz-2 throughput: ~77 s/compound (3CLPro), ~74 s (TNKS2), single GH200 [Reliability of AI Methods in Drug Discovery, arXiv:2603.05532]",
+    "Boltz-2 throughput: ~96-100 s/ligand, ~1000 ligands/day on one GPU [On the rise of AI technologies in virtual screening, bioRxiv 2026.01.14.699425]",
+    "Boltz-2 accuracy, congeneric: Pearson R 0.66 on an FEP+ subset; EF 18.4 at 0.5% on MF-PCBA hit discovery [Boltz-2 reported benchmarks]",
+    "Boltz-2 accuracy, diverse hit lists: weak discrimination on ULVSH -- 943 compounds, 427 confirmed binders vs 516 non-binders, ten ultra-large campaigns with in vitro assays [bioRxiv 2026.01.14.699425]",
+    "Boltz-2 fails to identify the correct target among decoy targets in inverse virtual screening [ChemRxiv 10.26434/chemrxiv-2025-sf3cs, Jan 2026]",
+    "Docking throughput: 2.2k ligands/sec/node [EXSCALATE, arXiv:2110.11644]",
+    "Active-learning performance depends on which docking engine generated the score landscape [Docking-score landscapes shape active-learning performance across Vina, Glide and SILCS, J Comput Aided Mol Des 2026, doi:10.1007/s10822-026-00927-x]"
+  ],
+  "rungs": [
+    {
+      "name": "retrieval",
+      "cost": 0.002,
+      "fidelity": 0.45,
+      "confirms": false,
+      "fidelity_range": [
+        0.35,
+        0.55
+      ],
+      "fidelity_slope": -0.1,
+      "source": "DrugCLIP (Science 2026)",
+      "measured": "'up to 10 million times faster than docking'; the per-compound cost after pre-encoding is a dot product. Degrades within a series, where every compound has nearly the same embedding."
+    },
+    {
+      "name": "ml_score",
+      "cost": 0.01,
+      "fidelity": 0.6,
+      "confirms": false,
+      "fidelity_range": [
+        0.5,
+        0.72
+      ],
+      "fidelity_slope": -0.05,
+      "source": "PyRMD2Dock (J Chem Inf Model 2026, 66, 8805-8819); AdaptiveFlow",
+      "measured": "672 classification models screened ~46M compounds; AdaptiveFlow's classifier filters 30-70% of compounds before docking."
+    },
+    {
+      "name": "docking",
+      "cost": 1.0,
+      "fidelity": 0.7,
+      "confirms": true,
+      "fidelity_range": [
+        0.58,
+        0.82
+      ],
+      "fidelity_slope": -0.12,
+      "source": "EXSCALATE (arXiv:2110.11644); AdaptiveFlow (Nat Biotechnol 2026)",
+      "measured": "2.2k ligands/sec/node. AdaptiveFlow's FSP1 campaign: 22M docking instances, 42 ordered, 33 tested, 2 cleared both bars -- a 6% primary hit rate, consistent with a moderate correlation to truth."
+    },
+    {
+      "name": "cofolding",
+      "cost": 68.0,
+      "fidelity": 0.62,
+      "confirms": true,
+      "fidelity_range": [
+        0.45,
+        0.78
+      ],
+      "fidelity_slope": 0.3,
+      "source": "Boltz-2 benchmarks 2026 (see citations)",
+      "measured": "Pearson R 0.66 on an FEP+ congeneric subset and competitive with ABFE on OpenFE; weak discrimination on the diverse ULVSH hit lists; fails inverse virtual screening outright. Modelled here as a fidelity that rises with batch homogeneity."
+    },
+    {
+      "name": "assay",
+      "cost": 2000.0,
+      "fidelity": 1.0,
+      "confirms": true,
+      "fidelity_range": null,
+      "fidelity_slope": 0.0,
+      "source": "PyRMD2Dock CD28 campaign (J Chem Inf Model 2026)",
+      "measured": "150 compounds purchased and tested yielded 12 hits. Priced here relative to docking by order of magnitude, not by a published per-compound figure -- the number that matters is that it is three orders above docking, which it plainly is."
+    }
+  ]
+}

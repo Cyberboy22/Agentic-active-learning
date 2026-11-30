@@ -1,0 +1,5858 @@
+[
+  {
+    "target": "egfr#0",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.52,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6380111565319803,
+    "cost": 206.0,
+    "n_confirmed": 178,
+    "cost_to_recall_25": 66.0,
+    "cost_to_recall_50": 107.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.54,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.7110495868756407,
+    "cost": 206.0,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 46.0,
+    "cost_to_recall_50": 77.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.14,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.2231725829742752,
+    "cost": 206.0,
+    "n_confirmed": 188,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.38,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.47074822715116665,
+    "cost": 206.0,
+    "n_confirmed": 195,
+    "cost_to_recall_25": 185.0,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.48,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.6057016134971089,
+    "cost": 206.0,
+    "n_confirmed": 188,
+    "cost_to_recall_25": 48.0,
+    "cost_to_recall_50": 97.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.4,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.539513845124614,
+    "cost": 206.0,
+    "n_confirmed": 142,
+    "cost_to_recall_25": 111.0,
+    "cost_to_recall_50": 135.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.45066135087706943,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.47762440841337,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.44908658025948317,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.44940669119051196,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.4758369193975548,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.4785498711078565,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.0,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5274083275639269,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5082774208336449,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.45279841937071963,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.4688172543770007,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5272545350259156,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.46020155536390517,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.48,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5792839692261841,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 55.40600000000021,
+    "cost_to_recall_50": 114.4060000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.46,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.579984147667437,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 44.047999999999774,
+    "cost_to_recall_50": 157.4060000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.38,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.5951874949736244,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 47.408000000000214,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.4,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.4863245879562753,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 52.408000000000214,
+    "cost_to_recall_50": 136.40800000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.48,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.5167667402038802,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 67.4060000000002,
+    "cost_to_recall_50": 157.4060000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.4,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5281180106682298,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 78.4060000000002,
+    "cost_to_recall_50": 135.4060000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.25816157151956,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.06,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.39620711066091296,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.23329948096745132,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2258028806773236,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.3705518739300124,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#0",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.18,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.4855529030942397,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.5,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6534449340131219,
+    "cost": 206.0,
+    "n_confirmed": 201,
+    "cost_to_recall_25": 65.0,
+    "cost_to_recall_50": 86.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.52,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6569152163202541,
+    "cost": 206.0,
+    "n_confirmed": 185,
+    "cost_to_recall_25": 50.0,
+    "cost_to_recall_50": 85.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.48,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6140062186696509,
+    "cost": 206.0,
+    "n_confirmed": 163,
+    "cost_to_recall_25": 120.0,
+    "cost_to_recall_50": 195.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.5,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6388140060914921,
+    "cost": 206.0,
+    "n_confirmed": 172,
+    "cost_to_recall_25": 156.0,
+    "cost_to_recall_50": 181.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.46,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.5824818494321151,
+    "cost": 206.0,
+    "n_confirmed": 183,
+    "cost_to_recall_25": 173.0,
+    "cost_to_recall_50": 198.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.48,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6071440852333785,
+    "cost": 206.0,
+    "n_confirmed": 112,
+    "cost_to_recall_25": 84.0,
+    "cost_to_recall_50": 115.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.4583167981028013,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.470703779321274,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.45648348925243376,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.4569478012673236,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.48459140031113146,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.4861962246293426,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5163719288996503,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.48870205834272124,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.4099009298339012,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.4870823228199724,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.4581567420175822,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5438049980711159,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.52,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6256414555097751,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 48.408000000000214,
+    "cost_to_recall_50": 130.40800000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.46,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6015746490808932,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 54.408000000000214,
+    "cost_to_recall_50": 161.40800000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.5,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.661529412943446,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 88.40800000000021,
+    "cost_to_recall_50": 195.40800000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.48,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.5915568394073637,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 48.40600000000021,
+    "cost_to_recall_50": 133.4060000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.5,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6005884962364968,
+    "cost": 200.4,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 47.400000000000205,
+    "cost_to_recall_50": 132.4000000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.4
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.46,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.5898711268334169,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 50.408000000000214,
+    "cost_to_recall_50": 165.40800000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.1,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.4044345534718296,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.04,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.4085544946150481,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2425255693409836,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.26158819986387805,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.25514777969370644,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#1",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.3334188761064103,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.52,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6703073393834941,
+    "cost": 206.0,
+    "n_confirmed": 129,
+    "cost_to_recall_25": 73.0,
+    "cost_to_recall_50": 110.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.62,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.7628893103012394,
+    "cost": 206.0,
+    "n_confirmed": 196,
+    "cost_to_recall_25": 41.0,
+    "cost_to_recall_50": 83.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.56,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6446097783853947,
+    "cost": 206.0,
+    "n_confirmed": 192,
+    "cost_to_recall_25": 175.0,
+    "cost_to_recall_50": 193.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.48,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6098340809944707,
+    "cost": 206.0,
+    "n_confirmed": 197,
+    "cost_to_recall_25": 99.0,
+    "cost_to_recall_50": 127.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.3,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.3958647621808098,
+    "cost": 206.0,
+    "n_confirmed": 172,
+    "cost_to_recall_25": 196.0,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.54,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6884758716221159,
+    "cost": 206.0,
+    "n_confirmed": 203,
+    "cost_to_recall_25": 44.0,
+    "cost_to_recall_50": 75.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.49421749254884056,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.46473930770091004,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.45368863418885913,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.4536944264361445,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.4533348600478238,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.5082176049463476,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.4201031842475163,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.41916847484465025,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.41967632607870936,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.4523647859839991,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.4568999526556645,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.45189676581412036,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.5,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5647960097117516,
+    "cost": 200.404,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 82.40400000000021,
+    "cost_to_recall_50": 157.40400000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.404
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.52,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6337002118828007,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 59.41000000000022,
+    "cost_to_recall_50": 136.41000000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.4,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.5096232033946516,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 99.4060000000002,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.42,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5542748361804897,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 97.40800000000021,
+    "cost_to_recall_50": 171.40800000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.5,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6108673714900603,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 62.41000000000022,
+    "cost_to_recall_50": 179.41000000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.46,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6079272645646746,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 95.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.28236133902186045,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.44971434292724727,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.23170972109749,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.22771238612380768,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2277988548147169,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#2",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.06,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.39577913783082724,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.6,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.7413070381645392,
+    "cost": 206.0,
+    "n_confirmed": 184,
+    "cost_to_recall_25": 76.0,
+    "cost_to_recall_50": 107.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.6,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.7140460985823285,
+    "cost": 206.0,
+    "n_confirmed": 180,
+    "cost_to_recall_25": 57.0,
+    "cost_to_recall_50": 77.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.58,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.7627290080594724,
+    "cost": 206.0,
+    "n_confirmed": 191,
+    "cost_to_recall_25": 77.0,
+    "cost_to_recall_50": 111.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.6,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.7094334101589347,
+    "cost": 206.0,
+    "n_confirmed": 203,
+    "cost_to_recall_25": 83.0,
+    "cost_to_recall_50": 99.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.42,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.559301661046997,
+    "cost": 206.0,
+    "n_confirmed": 162,
+    "cost_to_recall_25": 168.0,
+    "cost_to_recall_50": 197.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.58,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.697968595412729,
+    "cost": 206.0,
+    "n_confirmed": 165,
+    "cost_to_recall_25": 112.0,
+    "cost_to_recall_50": 128.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.5197707745548992,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.49505225772974637,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.48125000142708824,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.4816598234515269,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.5098115632411552,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.5107615119016117,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5829716530429964,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5641544740166883,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.44714221556527733,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5021740292198509,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5195039740944253,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.4816210996273996,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.56,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6714759167975736,
+    "cost": 200.404,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 38.047999999999774,
+    "cost_to_recall_50": 104.40400000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.404
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.56,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6866188417253816,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 43.047999999999774,
+    "cost_to_recall_50": 100.41000000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.52,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6345164376016553,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 59.40600000000021,
+    "cost_to_recall_50": 137.4060000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.54,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6761233196544819,
+    "cost": 200.402,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 37.047999999999774,
+    "cost_to_recall_50": 98.40200000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.402
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.56,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6539129659109937,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 38.047999999999774,
+    "cost_to_recall_50": 127.41000000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.58,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.6596427811007238,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 41.047999999999774,
+    "cost_to_recall_50": 90.40800000000021,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.31409283618542905,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.24607715607842343,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2670245739212719,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.32698046714500656,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.26285178970169315,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "egfr#3",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.2673355906126774,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.42,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.5321147180587367,
+    "cost": 206.0,
+    "n_confirmed": 200,
+    "cost_to_recall_25": 131.0,
+    "cost_to_recall_50": 181.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.46,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.6064514347473471,
+    "cost": 206.0,
+    "n_confirmed": 191,
+    "cost_to_recall_25": 88.0,
+    "cost_to_recall_50": 121.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.24,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.3346617095761488,
+    "cost": 206.0,
+    "n_confirmed": 192,
+    "cost_to_recall_25": 201.0,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.42,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5101291223716061,
+    "cost": 206.0,
+    "n_confirmed": 196,
+    "cost_to_recall_25": 117.0,
+    "cost_to_recall_50": 181.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.46,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6357875595320132,
+    "cost": 206.0,
+    "n_confirmed": 206,
+    "cost_to_recall_25": 83.0,
+    "cost_to_recall_50": 114.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.44,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5409103006523852,
+    "cost": 206.0,
+    "n_confirmed": 192,
+    "cost_to_recall_25": 53.0,
+    "cost_to_recall_50": 104.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.41228338958279276,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.4117864142793015,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3986447825136912,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3987383055906767,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.39862603190060614,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.06,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.4667237370508979,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.4236309684132159,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.2809045145204904,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.3878180334210581,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.392408487026637,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.4634372749091129,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.04,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.41410647020623065,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.38,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.46136316722914444,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 90.40800000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.28,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.3475993078359389,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 144.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.18,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.34110557229715693,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.38,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.41596685994830657,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 93.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.26,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.3454341253941212,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 107.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.42,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.46906025842414795,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 90.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.24703652564608036,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.2834736983558864,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.20015182670605375,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.21606296103100636,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2003277626861843,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#0",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.08,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.4276619947374424,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.48,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6402294684537351,
+    "cost": 206.0,
+    "n_confirmed": 197,
+    "cost_to_recall_25": 68.0,
+    "cost_to_recall_50": 97.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.6,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.6860483806696579,
+    "cost": 206.0,
+    "n_confirmed": 190,
+    "cost_to_recall_25": 108.0,
+    "cost_to_recall_50": 136.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.42,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5561926382475119,
+    "cost": 206.0,
+    "n_confirmed": 204,
+    "cost_to_recall_25": 86.0,
+    "cost_to_recall_50": 140.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.5,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.617602446777739,
+    "cost": 206.0,
+    "n_confirmed": 199,
+    "cost_to_recall_25": 131.0,
+    "cost_to_recall_50": 160.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.44,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.5753457283963304,
+    "cost": 206.0,
+    "n_confirmed": 201,
+    "cost_to_recall_25": 87.0,
+    "cost_to_recall_50": 113.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.52,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.6286114930372416,
+    "cost": 206.0,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 84.0,
+    "cost_to_recall_50": 143.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.42697579211177955,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.38111528346204865,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3810717523654164,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3812659397399808,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3812190134332664,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.4098033553707455,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5473810868443305,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5360460558002725,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.4917616704209063,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.4861159632622092,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5886406669765057,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5959400813284684,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.32,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5076135280795057,
+    "cost": 115.25,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 70.53000000000242,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.84,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.28,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5086207372218593,
+    "cost": 115.574,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 81.5240000000024,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 12.17,
+      "retrieval": 2.404
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.2,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5148444653848695,
+    "cost": 115.25,
+    "n_confirmed": 101,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.84,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.22,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5704619060421965,
+    "cost": 115.58,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 93.65000000000504,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 12.17,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.16,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5504174028582344,
+    "cost": 115.43,
+    "n_confirmed": 101,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 12.02,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.3,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5154843896276027,
+    "cost": 115.4,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 58.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.99,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.16,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.3980146685506595,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.1,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.3407253644737122,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.21151042257399613,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.21134949419843904,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.19492655813791912,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#1",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.2879229013627129,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.48,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.6513191123909493,
+    "cost": 206.0,
+    "n_confirmed": 204,
+    "cost_to_recall_25": 70.0,
+    "cost_to_recall_50": 96.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.48,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5977751264904317,
+    "cost": 206.0,
+    "n_confirmed": 199,
+    "cost_to_recall_25": 98.0,
+    "cost_to_recall_50": 143.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.48,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6727308999514926,
+    "cost": 206.0,
+    "n_confirmed": 200,
+    "cost_to_recall_25": 72.0,
+    "cost_to_recall_50": 100.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.4,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5573027057717049,
+    "cost": 206.0,
+    "n_confirmed": 181,
+    "cost_to_recall_25": 154.0,
+    "cost_to_recall_50": 189.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.54,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.6530884067044773,
+    "cost": 206.0,
+    "n_confirmed": 199,
+    "cost_to_recall_25": 96.0,
+    "cost_to_recall_50": 119.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.46,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5972100137972666,
+    "cost": 206.0,
+    "n_confirmed": 206,
+    "cost_to_recall_25": 76.0,
+    "cost_to_recall_50": 104.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.38567591864307377,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.35814518708486065,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3446097897429924,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3448939219471489,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.34458577975219734,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.34474165606359203,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.4379593465178699,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.4374858685490387,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.46082517763524067,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.48778648738707103,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5589318403636478,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.0,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.37345190565073216,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.38,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.47652354594540525,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 128.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.38,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.4332348693141209,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 76.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.34,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.3979542760154328,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 132.40800000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.3,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.43488478851491835,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 133.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.38,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.445323146589686,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 92.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.28,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.3783531438124011,
+    "cost": 200.404,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 96.40400000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.404
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.2617384633140375,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.2,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.38958521827767895,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.1731224073855871,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.17678929742352453,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.17334990444617343,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#2",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.0,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.2553260451073855,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.4,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5596111844247916,
+    "cost": 206.0,
+    "n_confirmed": 205,
+    "cost_to_recall_25": 53.0,
+    "cost_to_recall_50": 77.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.5,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6376765021370654,
+    "cost": 206.0,
+    "n_confirmed": 193,
+    "cost_to_recall_25": 115.0,
+    "cost_to_recall_50": 148.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.48,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6299815053793063,
+    "cost": 206.0,
+    "n_confirmed": 203,
+    "cost_to_recall_25": 84.0,
+    "cost_to_recall_50": 118.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.08,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.13743095251166057,
+    "cost": 206.0,
+    "n_confirmed": 187,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.46,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5910237781633308,
+    "cost": 206.0,
+    "n_confirmed": 204,
+    "cost_to_recall_25": 79.0,
+    "cost_to_recall_50": 118.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.48,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.6387451742554232,
+    "cost": 206.0,
+    "n_confirmed": 200,
+    "cost_to_recall_25": 75.0,
+    "cost_to_recall_50": 106.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.4474772962707957,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.4408965540946979,
+    "cost": 216.0,
+    "n_confirmed": 14,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.44056777407633685,
+    "cost": 216.0,
+    "n_confirmed": 14,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.43347330606412904,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.4335162181314512,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.47539598106753106,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.43577276772976936,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.4322713061319656,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.31764232658600494,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.3891289697522719,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.3693517382292107,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.38610110550397875,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.36,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.4489658328274373,
+    "cost": 228.408,
+    "n_confirmed": 91,
+    "cost_to_recall_25": 133.40800000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.32,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.38393365540285757,
+    "cost": 228.41,
+    "n_confirmed": 92,
+    "cost_to_recall_25": 53.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.28,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.3734164794148462,
+    "cost": 228.406,
+    "n_confirmed": 91,
+    "cost_to_recall_25": 140.4060000000002,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.38,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.4785420702059735,
+    "cost": 228.408,
+    "n_confirmed": 92,
+    "cost_to_recall_25": 57.408000000000214,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.34,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.43479230265764823,
+    "cost": 228.41,
+    "n_confirmed": 92,
+    "cost_to_recall_25": 45.047999999999774,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.28,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.48627619275589046,
+    "cost": 228.406,
+    "n_confirmed": 92,
+    "cost_to_recall_25": 136.4060000000002,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.08,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.3304652212849153,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2215505349101443,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.24358623405747035,
+    "cost": 96.178,
+    "n_confirmed": 28,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.2434126465822879,
+    "cost": 96.178,
+    "n_confirmed": 28,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.2840593771199744,
+    "cost": 96.178,
+    "n_confirmed": 28,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cdk2#3",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.08,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.3395669002287513,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.54,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.7203129566086405,
+    "cost": 206.0,
+    "n_confirmed": 202,
+    "cost_to_recall_25": 40.0,
+    "cost_to_recall_50": 80.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.54,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.7137548116272504,
+    "cost": 206.0,
+    "n_confirmed": 193,
+    "cost_to_recall_25": 52.0,
+    "cost_to_recall_50": 79.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.52,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6281790443274785,
+    "cost": 206.0,
+    "n_confirmed": 192,
+    "cost_to_recall_25": 150.0,
+    "cost_to_recall_50": 187.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.02230845274484139,
+    "cost": 206.0,
+    "n_confirmed": 179,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.58,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.6804660554091875,
+    "cost": 206.0,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 96.0,
+    "cost_to_recall_50": 122.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.52,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6658117187497672,
+    "cost": 206.0,
+    "n_confirmed": 199,
+    "cost_to_recall_25": 76.0,
+    "cost_to_recall_50": 117.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.39142464247950043,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.3792864173982407,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.32051226966284496,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.32089917623448433,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.32055094851062094,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.35036445664834076,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5328536959962128,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5734623265117355,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5975241086998891,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5690438011231823,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5361456314622376,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5348177443126653,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.4,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5267686616075453,
+    "cost": 114.68,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 53.400000000000205,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.28,
+      "retrieval": 2.4
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.4,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5540412467107694,
+    "cost": 114.686,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 52.40600000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.28,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.3,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.6231428603097733,
+    "cost": 114.69,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 81.53000000000242,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.28,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.4,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5660493735927834,
+    "cost": 114.676,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 46.3960000000002,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.28,
+      "retrieval": 2.396
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.42,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5842251893737045,
+    "cost": 114.684,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 35.047999999999774,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.28,
+      "retrieval": 2.404
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.36,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5029545504251882,
+    "cost": 114.69,
+    "n_confirmed": 101,
+    "cost_to_recall_25": 49.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 101.0,
+      "ml_score": 11.28,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.4454804527846375,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.08,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.3365323177038681,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.1611031113662996,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.1592938729886718,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.16699564801850794,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#0",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.16,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.43480305220900667,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.6,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.7871148424852695,
+    "cost": 206.0,
+    "n_confirmed": 203,
+    "cost_to_recall_25": 62.0,
+    "cost_to_recall_50": 99.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.56,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.7242702421660488,
+    "cost": 206.0,
+    "n_confirmed": 197,
+    "cost_to_recall_25": 62.0,
+    "cost_to_recall_50": 92.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.24,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.32549293063941026,
+    "cost": 206.0,
+    "n_confirmed": 160,
+    "cost_to_recall_25": 201.0,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.56,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.7183661250149409,
+    "cost": 206.0,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 110.0,
+    "cost_to_recall_50": 142.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.5,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.629097032348689,
+    "cost": 206.0,
+    "n_confirmed": 181,
+    "cost_to_recall_25": 143.0,
+    "cost_to_recall_50": 167.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.48,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.6636021573618877,
+    "cost": 206.0,
+    "n_confirmed": 206,
+    "cost_to_recall_25": 50.0,
+    "cost_to_recall_50": 67.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.4210237687555009,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.37987881181708283,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3505990806665067,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.35119016229854744,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.3506374765723779,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.4089803101175498,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5313191656163091,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5420945048299511,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.43917225004628374,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.5391729126101599,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5634173745644584,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.44779592551438907,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.38,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5346511954873016,
+    "cost": 200.404,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 57.40400000000021,
+    "cost_to_recall_50": 132.40400000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.404
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.42,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.5505628185763531,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 45.047999999999774,
+    "cost_to_recall_50": 185.4060000000002,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.4,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6157529111082232,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 90.40800000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.34,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.49868748240296096,
+    "cost": 200.406,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 90.4060000000002,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.48,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5952533328751765,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 61.41000000000022,
+    "cost_to_recall_50": 134.41000000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.4,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.5408387206479074,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 51.408000000000214,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.26,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.4210569010211154,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": 27.178000000000004,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.16,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.4096723137639091,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.08,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.3015423958201173,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.19810659844595654,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.17677730854701326,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#1",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.2,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.42543271183873876,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.62,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.7927566847006626,
+    "cost": 206.0,
+    "n_confirmed": 203,
+    "cost_to_recall_25": 73.0,
+    "cost_to_recall_50": 108.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.6,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.7527426710200016,
+    "cost": 206.0,
+    "n_confirmed": 194,
+    "cost_to_recall_25": 71.0,
+    "cost_to_recall_50": 98.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.3,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.4816417404044391,
+    "cost": 206.0,
+    "n_confirmed": 194,
+    "cost_to_recall_25": 151.0,
+    "cost_to_recall_50": 175.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.54,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.6800547260473986,
+    "cost": 206.0,
+    "n_confirmed": 199,
+    "cost_to_recall_25": 116.0,
+    "cost_to_recall_50": 142.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.7,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.7877765444679833,
+    "cost": 206.0,
+    "n_confirmed": 204,
+    "cost_to_recall_25": 103.0,
+    "cost_to_recall_50": 130.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.54,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.7146673687000281,
+    "cost": 206.0,
+    "n_confirmed": 199,
+    "cost_to_recall_25": 53.0,
+    "cost_to_recall_50": 98.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.3470783057219936,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.30540903934815494,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2761688875901427,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.27654984378128283,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.2761592991962102,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.30589931633826367,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.06,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.649529634132279,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.4918367842177775,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.4527993442164592,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.5192487526975917,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.0,
+    "ef_1pct": 18.255,
+    "bedroc_20": 0.5485324515021912,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.4352751548738176,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.34,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.4530455672963651,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 42.047999999999774,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.46,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5719410147595734,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 70.41000000000022,
+    "cost_to_recall_50": 163.41000000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.36,
+    "ef_1pct": 20.283333333333335,
+    "bedroc_20": 0.5245499299636595,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 127.40800000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.42,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.5091207650188773,
+    "cost": 200.408,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 90.40800000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.5,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.6111432736521457,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 60.41000000000022,
+    "cost_to_recall_50": 140.41000000000022,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.4,
+    "ef_1pct": 24.34,
+    "bedroc_20": 0.5754826689957987,
+    "cost": 200.41,
+    "n_confirmed": 198,
+    "cost_to_recall_25": 76.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 198.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.24,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.37614414873937857,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.18,
+    "ef_1pct": 22.311666666666664,
+    "bedroc_20": 0.5441975044936675,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.02,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.16049307829848117,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.14218499580710625,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.194638712297689,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#2",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.16,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.41547768853949746,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_docking",
+    "seed": 0,
+    "recall": 0.32,
+    "ef_1pct": 14.198333333333334,
+    "bedroc_20": 0.44039678019500583,
+    "cost": 206.0,
+    "n_confirmed": 195,
+    "cost_to_recall_25": 99.0,
+    "cost_to_recall_50": 142.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_docking",
+    "seed": 1,
+    "recall": 0.4,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.49145151701203127,
+    "cost": 206.0,
+    "n_confirmed": 185,
+    "cost_to_recall_25": 97.0,
+    "cost_to_recall_50": 161.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_docking",
+    "seed": 2,
+    "recall": 0.48,
+    "ef_1pct": 16.226666666666667,
+    "bedroc_20": 0.6080441492000882,
+    "cost": 206.0,
+    "n_confirmed": 193,
+    "cost_to_recall_25": 143.0,
+    "cost_to_recall_50": 176.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_docking",
+    "seed": 3,
+    "recall": 0.3,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.39301516527170055,
+    "cost": 206.0,
+    "n_confirmed": 181,
+    "cost_to_recall_25": 160.0,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_docking",
+    "seed": 4,
+    "recall": 0.42,
+    "ef_1pct": 12.17,
+    "bedroc_20": 0.5239671127648773,
+    "cost": 206.0,
+    "n_confirmed": 197,
+    "cost_to_recall_25": 111.0,
+    "cost_to_recall_50": 149.0,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_docking",
+    "seed": 5,
+    "recall": 0.3,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.3677661918179841,
+    "cost": 206.0,
+    "n_confirmed": 189,
+    "cost_to_recall_25": 132.0,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 206.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_cofolding",
+    "seed": 0,
+    "recall": 0.04,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.2008389205609291,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_cofolding",
+    "seed": 1,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.18875916594561587,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_cofolding",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.15950801861874217,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_cofolding",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.16000410449361194,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_cofolding",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.18793117159135114,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_cofolding",
+    "seed": 5,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.18917398622173606,
+    "cost": 216.0,
+    "n_confirmed": 15,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 204.0,
+      "docking": 12.0
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_ml_score",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.3614663090181172,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_ml_score",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.32791631276053096,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_ml_score",
+    "seed": 2,
+    "recall": 0.0,
+    "ef_1pct": 4.056666666666667,
+    "bedroc_20": 0.3476554317453026,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_ml_score",
+    "seed": 3,
+    "recall": 0.0,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.4274046182731022,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_ml_score",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.3306753828840226,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "always_ml_score",
+    "seed": 5,
+    "recall": 0.0,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.37931080100541664,
+    "cost": 19.6,
+    "n_confirmed": 12,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "docking": 12.0,
+      "ml_score": 7.6
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "cascade",
+    "seed": 0,
+    "recall": 0.14,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.22619027885822274,
+    "cost": 228.408,
+    "n_confirmed": 92,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "cascade",
+    "seed": 1,
+    "recall": 0.16,
+    "ef_1pct": 8.113333333333333,
+    "bedroc_20": 0.2782426287961677,
+    "cost": 228.406,
+    "n_confirmed": 92,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "cascade",
+    "seed": 2,
+    "recall": 0.28,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.2477704790717404,
+    "cost": 228.41,
+    "n_confirmed": 92,
+    "cost_to_recall_25": 215.41000000000022,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "cascade",
+    "seed": 3,
+    "recall": 0.12,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.22516585757278024,
+    "cost": 228.408,
+    "n_confirmed": 92,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.408
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "cascade",
+    "seed": 4,
+    "recall": 0.34,
+    "ef_1pct": 10.141666666666667,
+    "bedroc_20": 0.28055018253385805,
+    "cost": 228.406,
+    "n_confirmed": 92,
+    "cost_to_recall_25": 52.40600000000021,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.406
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "cascade",
+    "seed": 5,
+    "recall": 0.16,
+    "ef_1pct": 6.085,
+    "bedroc_20": 0.3246633640599052,
+    "cost": 228.41,
+    "n_confirmed": 92,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 136.0,
+      "docking": 90.0,
+      "retrieval": 2.41
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "bandit",
+    "seed": 0,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.09862801877423519,
+    "cost": 96.178,
+    "n_confirmed": 28,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "bandit",
+    "seed": 1,
+    "recall": 0.0,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.08213498092044931,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "bandit",
+    "seed": 2,
+    "recall": 0.02,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.09656352052710616,
+    "cost": 96.178,
+    "n_confirmed": 29,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "bandit",
+    "seed": 3,
+    "recall": 0.02,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.12939573563344217,
+    "cost": 96.178,
+    "n_confirmed": 28,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "bandit",
+    "seed": 4,
+    "recall": 0.02,
+    "ef_1pct": 0.0,
+    "bedroc_20": 0.10559643810691283,
+    "cost": 96.178,
+    "n_confirmed": 28,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  },
+  {
+    "target": "cmet#3",
+    "planner": "bandit",
+    "seed": 5,
+    "recall": 0.0,
+    "ef_1pct": 2.0283333333333333,
+    "bedroc_20": 0.14833347707375258,
+    "cost": 96.178,
+    "n_confirmed": 28,
+    "cost_to_recall_25": Infinity,
+    "cost_to_recall_50": Infinity,
+    "by_evaluator": {
+      "cofolding": 68.0,
+      "docking": 28.0,
+      "ml_score": 0.15,
+      "retrieval": 0.028
+    }
+  }
+]

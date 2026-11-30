@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentic-active-learning"
-version = "0.3.0"
+version = "0.6.0"
 description = "Agentic active learning for expensive experiments, with a cost-aware multi-fidelity screening campaign and an honest benchmark harness"
 readme = "README.md"
 requires-python = ">=3.10"

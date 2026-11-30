@@ -29,6 +29,14 @@ jobs:
         run: python tests/test_pipeline.py
       - name: Screening tests (pool, cost ledger, metrics, campaign)
         run: python tests/test_screening.py
+      - name: Shortlist tests (posterior arithmetic, policy eligibility)
+        run: python tests/test_shortlist.py
+      - name: Cost-model tests (synthetic reproducibility, literature calibration)
+        run: python tests/test_cost_models.py
+      - name: Portfolio tests (budget conservation, allocator behaviour)
+        run: python tests/test_portfolio.py
+      - name: Real-data tests (measured scores, tie-aware metric)
+        run: python tests/test_real_data.py
       - name: Smoke-run a campaign and a screening campaign
         run: |
           python run.py --planner heuristic --objective branin --budget 24 --out /tmp/smoke
@@ -38,4 +46,20 @@ jobs:
           o = VirtualScreeningObjective('cdk2', n_decoys=400)
           r = run_screening_campaign(objective=o, planner='cascade', budget=50, n_rounds=8, verbose=False)
           print('recall', r.metrics['recall_at_k'], 'cost', r.metrics['cost_spent'])
+          "
+          python run_screening.py --target cdk2 --planner cascade --budget 60 --decoys 400 \
+              --rounds 6 --cost-model literature --score-every-shortlist-policy
+          python -c "
+          import numpy as np
+          from src.objectives.screening import VirtualScreeningObjective
+          from src.portfolio import make_priors, run_portfolio_campaign
+          names = ['egfr#0', 'cdk2#0', 'cmet#0']
+          objs = {n: VirtualScreeningObjective(n, n_decoys=300) for n in names}
+          y = {n: float(np.sort(o.true_values)[-25:].mean()) for n, o in objs.items()}
+          r = run_portfolio_campaign(objectives=dict(objs),
+                                     priors=make_priors(names, y, 0.5, 0),
+                                     allocator='bandit_target', budget=160,
+                                     batch_size=16, top_k=25, seed=0)
+          assert r.metrics['cost_spent'] <= 160 + 1e-9
+          print('portfolio', r.metrics['targets_with_a_hit'], 'of', r.metrics['n_targets'])
           "

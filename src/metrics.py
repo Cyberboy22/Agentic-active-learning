@@ -32,8 +32,19 @@ import numpy as np
 
 
 def true_top_k(true_values: np.ndarray, k: int) -> np.ndarray:
-    """Indices of the k genuinely best compounds in the library."""
+    """Indices of the k genuinely best compounds in the library.
+
+    Ties at the boundary are broken by `argsort`, i.e. arbitrarily. On a
+    synthetic landscape that is harmless because exact ties essentially never
+    occur. On real docking output it is not harmless -- see `top_k_cutoff`.
+    """
     return np.argsort(np.asarray(true_values))[::-1][:k]
+
+
+def top_k_cutoff(true_values: np.ndarray, k: int) -> float:
+    """The k-th best true value: the bar a shortlist entry has to clear."""
+    v = np.sort(np.asarray(true_values, dtype=float))[::-1]
+    return float(v[min(k, len(v)) - 1])
 
 
 def recall_at(found: set[int] | np.ndarray, target_set: np.ndarray) -> float:
@@ -43,6 +54,54 @@ def recall_at(found: set[int] | np.ndarray, target_set: np.ndarray) -> float:
         return float("nan")
     got = set(int(i) for i in found)
     return len(got & target) / len(target)
+
+
+def recall_at_tie_aware(found: set[int] | np.ndarray, true_values: np.ndarray,
+                        k: int) -> float:
+    """Recall that credits a compound as good as the k-th best, not only the
+    particular k that `argsort` happened to name.
+
+    **Why this exists.** AutoDock Vina reports to 0.1 kcal/mol, so a real
+    docking library has heavy ties. On the MolPAL AmpC set at k=10, eight
+    compounds share the cutoff score and only three of them fall inside the
+    `argsort` top-10 -- so five compounds that are *exactly as good as the
+    tenth best* are scored as misses. A campaign that finds one of them is
+    marked down for a coin flip it never saw. That is the metric measuring the
+    sort order rather than the screen.
+
+    The fix is the standard one: score a shortlist entry on whether it clears
+    the k-th best true value. With no ties this is identical to `recall_at`
+    against `true_top_k` -- the set `{i : v[i] >= cutoff}` *is* the top k -- so
+    nothing already reported moves. With ties it credits any equally good
+    compound, and it is still 1.0 only for a shortlist that is entirely as good
+    as the true top k.
+
+    The denominator stays `k` rather than the size of the tied set, so a
+    shortlist of k can still reach 1.0. Using the tied set would make a perfect
+    campaign unable to score 1.0, which is a different kind of wrong.
+    """
+    v = np.asarray(true_values, dtype=float)
+    if k <= 0 or len(v) == 0:
+        return float("nan")
+    cutoff = top_k_cutoff(v, k)
+    good = sum(1 for i in found if v[int(i)] >= cutoff - 1e-12)
+    return good / float(k)
+
+
+def tie_ambiguity(true_values: np.ndarray, k: int) -> dict:
+    """How much of a top-k boundary is decided by arbitrary tie-breaking.
+
+    Reported alongside any result on real data, because a reader cannot tell
+    from a recall number alone whether it was measured on a landscape where the
+    boundary was well defined.
+    """
+    v = np.asarray(true_values, dtype=float)
+    cutoff = top_k_cutoff(v, k)
+    at_cutoff = int((v == cutoff).sum())
+    inside = int((v[true_top_k(v, k)] == cutoff).sum())
+    return {"k": k, "cutoff": cutoff, "compounds_at_cutoff": at_cutoff,
+            "counted_inside": inside, "excluded_by_tie_break": at_cutoff - inside,
+            "ambiguous": at_cutoff > inside}
 
 
 def enrichment_factor(ranking: np.ndarray, actives: np.ndarray, fraction: float = 0.01) -> float:
@@ -164,8 +223,21 @@ def json_safe(value):
     return value
 
 
-def summarise_campaign(oracle, objective, k: int = 50) -> dict:
-    """The headline numbers for one screening campaign."""
+def summarise_campaign(oracle, objective, k: int = 50,
+                       shortlist_policy: str = "raw",
+                       score_every_policy: bool = False,
+                       seed: int = 0) -> dict:
+    """The headline numbers for one screening campaign.
+
+    `shortlist_policy` chooses the rule used for the headline `recall_at_k`.
+    It defaults to `raw` -- the original rule -- so every number this repository
+    has already reported still reproduces exactly, and switching policy is a
+    deliberate act rather than a silent change of meaning.
+
+    With `score_every_policy`, recall under all policies is reported alongside
+    it. That comparison is free: each policy re-ranks evidence the campaign has
+    already paid for, so nothing is measured twice.
+    """
     true_values = np.asarray(objective.true_values, dtype=float)
     confirming = {name for name, ev in oracle.ladder.items() if ev.confirms}
     curve = recall_curve(oracle.observations, true_values, k, confirming)
@@ -178,10 +250,25 @@ def summarise_campaign(oracle, objective, k: int = 50) -> dict:
     unseen = [i for i in range(len(true_values)) if i not in best]
     ranking = np.array(ranked_seen + unseen, dtype=int)
 
-    picked = shortlist(oracle, k, confirming)
+    if shortlist_policy == "raw":
+        picked = shortlist(oracle, k, confirming)
+        policy_source = "none"
+    else:
+        from .shortlist import build_shortlist
+        built = build_shortlist(oracle, objective, k, policy=shortlist_policy, seed=seed)
+        picked = built.indices
+        policy_source = built.prior_source
+
+    out_policies = {}
+    if score_every_policy:
+        from .shortlist import score_all_policies
+        out_policies = score_all_policies(oracle, objective, k, seed=seed)
 
     return {
         "k": k,
+        "shortlist_policy": shortlist_policy,
+        "shortlist_prior": policy_source,
+        "by_shortlist_policy": out_policies,
         # The headline: of the k compounds the campaign would hand over, how
         # many are genuinely in the top k?
         "recall_at_k": recall_at(picked, target),

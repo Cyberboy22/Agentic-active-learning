@@ -46,10 +46,33 @@ class Evaluator:
     description: str = ""
     #: an evaluator at or above this fidelity is trusted enough to *confirm* a hit
     confirms: bool = False
+    #: How much this method's fidelity changes between a maximally diverse batch
+    #: (homogeneity 0) and a maximally focused one (homogeneity 1). Zero -- the
+    #: default -- means fidelity does not depend on what the batch looks like,
+    #: which is how this framework behaved before `cost_models.py` existed and
+    #: is what keeps every earlier result reproducible.
+    #:
+    #: It is non-zero only in the literature-calibrated ladder, where the 2026
+    #: benchmarks show co-folding strong within a congeneric series and weak on
+    #: a diverse hit list, and classical docking roughly the other way round.
+    fidelity_slope: float = 0.0
 
-    def measure(self, z_true: float, rng: np.random.Generator) -> float:
+    def fidelity_for(self, homogeneity: float | None = None) -> float:
+        """This method's fidelity on a batch of a given chemical homogeneity.
+
+        Centred so that `homogeneity = 0.5` returns the stated fidelity: the
+        slope tilts the ladder, it does not shift it. With a zero slope, or no
+        homogeneity supplied, this is exactly `self.fidelity`.
+        """
+        if homogeneity is None or self.fidelity_slope == 0.0:
+            return float(np.clip(self.fidelity, 0.0, 1.0))
+        shifted = self.fidelity + self.fidelity_slope * (float(homogeneity) - 0.5)
+        return float(np.clip(shifted, 0.05, 1.0))
+
+    def measure(self, z_true: float, rng: np.random.Generator,
+                homogeneity: float | None = None) -> float:
         """A standardised observation of a standardised truth."""
-        rho = float(np.clip(self.fidelity, 0.0, 1.0))
+        rho = self.fidelity_for(homogeneity)
         return rho * z_true + np.sqrt(max(1.0 - rho**2, 0.0)) * rng.normal()
 
 
@@ -196,6 +219,18 @@ class MultiFidelityOracle:
 
     # -- scale conversion --------------------------------------------------
 
+    @property
+    def value_mean(self) -> float:
+        """Library mean used to standardise. Public because the posterior
+        shortlist has to convert between raw and standardised units, and
+        reaching into a private attribute to do it would be fragile."""
+        return self._mu
+
+    @property
+    def value_sd(self) -> float:
+        """Library standard deviation used to standardise."""
+        return self._sigma
+
     def _z(self, value: float) -> float:
         return (value - self._mu) / self._sigma
 
@@ -204,18 +239,26 @@ class MultiFidelityOracle:
 
     # -- measuring ---------------------------------------------------------
 
-    def measure(self, index: int, evaluator_name: str, round_idx: int = -1) -> float:
+    def measure(self, index: int, evaluator_name: str, round_idx: int = -1,
+                homogeneity: float | None = None) -> float:
         ev = self.ladder[evaluator_name]
         self.ledger.spend(ev)
-        z = ev.measure(self._z(float(self.objective.true_values[index])), self._rng)
+        rho = ev.fidelity_for(homogeneity)
+        z = ev.measure(self._z(float(self.objective.true_values[index])), self._rng,
+                       homogeneity)
         value = self._unz(z)
+        # The *effective* fidelity is recorded, not the rung's nominal one: it
+        # is what the measurement was actually worth, and it is what the
+        # surrogate weights and the posterior shortlist must reason with.
         self.observations.append(
-            Observation(int(index), float(value), ev.name, ev.fidelity, ev.cost, round_idx)
+            Observation(int(index), float(value), ev.name, rho, ev.cost, round_idx)
         )
         return value
 
-    def measure_batch(self, indices, evaluator_name: str, round_idx: int = -1) -> np.ndarray:
-        return np.array([self.measure(int(i), evaluator_name, round_idx) for i in indices])
+    def measure_batch(self, indices, evaluator_name: str, round_idx: int = -1,
+                      homogeneity: float | None = None) -> np.ndarray:
+        return np.array([self.measure(int(i), evaluator_name, round_idx, homogeneity)
+                         for i in indices])
 
     # -- what the campaign knows -------------------------------------------
 

@@ -34,8 +34,9 @@ import numpy as np
 
 from .acquisition import per_cost
 from .acquisition import score as acq_score
+from .cost_models import batch_homogeneity
 from .diversity import batch_diversity, greedy_maxmin
-from .evaluators import DEFAULT_LADDER, MultiFidelityOracle, ladder_for_target
+from .evaluators import MultiFidelityOracle
 from .human import NoReviewer
 from .metrics import json_safe, summarise_campaign, true_top_k
 from .planners import CampaignState, make_planner
@@ -84,6 +85,12 @@ class ScreeningResult:
     tool_calls: list[dict] = field(default_factory=list)
     top_compounds: list[dict] = field(default_factory=list)
     resumed_from_round: int | None = None
+    #: The oracle this campaign spent its budget through, kept so a result can
+    #: be re-scored under a different shortlist policy or a different k without
+    #: running anything again. That is what makes a policy comparison exactly
+    #: paired: every policy sees the identical set of measurements. Not
+    #: serialised -- `_write_outputs` writes the derived numbers, not this.
+    oracle: object | None = field(default=None, repr=False, compare=False)
 
     @property
     def recall(self) -> float:
@@ -119,10 +126,14 @@ def run_screening_campaign(
     hard_max_batch: int = 512,
     top_k: int = 50,
     seed: int = 0,
+    shortlist_policy: str = "raw",
+    score_every_shortlist_policy: bool = False,
     cost_aware: bool = True,
     diversity: float | None = None,
     reviewer=None,
     ladder=None,
+    cost_model: str = "synthetic",
+    gpu_cpu_price_ratio: float | None = None,
     out_dir: str | Path | None = None,
     resume: bool = False,
     stop_after_rounds: int | None = None,
@@ -137,7 +148,9 @@ def run_screening_campaign(
     """
     rng = np.random.default_rng(seed)
     target = getattr(objective, "target", objective.name)
-    ladder = ladder or ladder_for_target(target, DEFAULT_LADDER)
+    if ladder is None:
+        from .cost_models import ladder_for
+        ladder = ladder_for(target, cost_model, gpu_cpu_price_ratio)
     oracle = MultiFidelityOracle(objective, ladder, budget=budget, seed=seed)
     reviewer = reviewer or NoReviewer()
     planner_obj = planner_obj or make_planner(planner)
@@ -148,6 +161,8 @@ def run_screening_campaign(
         "budget": budget, "n_init": n_init, "n_rounds": n_rounds,
         "candidate_pool_size": candidate_pool_size, "top_k": top_k, "seed": seed,
         "cost_aware": cost_aware, "diversity_override": diversity,
+        "shortlist_policy": shortlist_policy, "cost_model": cost_model,
+        "gpu_cpu_price_ratio": gpu_cpu_price_ratio,
         "reviewer": getattr(reviewer, "name", "none"),
         "pool_hash": objective.pool.fingerprint_hash(),
         "ladder": {ev.name: [ev.cost, round(ev.fidelity, 4)] for ev in ladder},
@@ -180,8 +195,10 @@ def run_screening_campaign(
                  lambda indices, round_idx: reviewer.review(indices, objective, round_idx),
                  {"indices": "proposed compounds", "round_idx": "round number"})
     registry.add("measure", "Spend budget: measure compounds with a named evaluator.",
-                 lambda indices, evaluator, round_idx: oracle.measure_batch(indices, evaluator, round_idx),
-                 {"indices": "compounds", "evaluator": "ladder rung", "round_idx": "round number"})
+                 lambda indices, evaluator, round_idx, homogeneity=None:
+                     oracle.measure_batch(indices, evaluator, round_idx, homogeneity),
+                 {"indices": "compounds", "evaluator": "ladder rung", "round_idx": "round number",
+                  "homogeneity": "chemical homogeneity of the batch, for phase-dependent fidelity"})
     if hasattr(planner_obj, "registry"):
         planner_obj.registry = registry
 
@@ -299,7 +316,14 @@ def run_screening_campaign(
             continue
 
         before = oracle.ledger.spent
-        values = registry.call("measure", indices=kept, evaluator=ev.name, round_idx=r)
+        # How alike this batch is. On the synthetic ladder every slope is zero
+        # and this is ignored; on the literature ladder it is what makes
+        # co-folding worth its price on a focused analogue series and not on a
+        # diverse exploratory sweep.
+        homogeneity = (batch_homogeneity(objective.pool.features, kept)
+                       if any(e.fidelity_slope for e in ladder) else None)
+        values = registry.call("measure", indices=kept, evaluator=ev.name, round_idx=r,
+                               homogeneity=homogeneity)
         spent = oracle.ledger.spent - before
 
         new_best = max(best_so_far, float(np.max(values)))
@@ -318,7 +342,11 @@ def run_screening_campaign(
             round(new_best, 4), _recall(oracle, target_set),
             len(oracle.confirmed_indices() & target_set),
             round(batch_diversity(objective.pool.features, kept), 4),
-            review.n_vetoed, _decision_dict(decision, ev, lam), selected))
+            review.n_vetoed,
+            {**_decision_dict(decision, ev, lam),
+             "batch_homogeneity": round(float(homogeneity), 4) if homogeneity is not None else None,
+             "effective_fidelity": round(ev.fidelity_for(homogeneity), 4)},
+            selected))
 
         if verbose:
             log(f"  round {r:2d} {ev.name:10s} n={len(kept):4d} cost={spent:7.2f} "
@@ -330,7 +358,10 @@ def run_screening_campaign(
             _save_checkpoint(ckpt_path, manifest.config_hash, oracle, reviewer, rng,
                              rounds, prev_best)
 
-    metrics = summarise_campaign(oracle, objective, k=top_k)
+    metrics = summarise_campaign(oracle, objective, k=top_k,
+                                 shortlist_policy=shortlist_policy,
+                                 score_every_policy=score_every_shortlist_policy,
+                                 seed=seed)
     best = sorted(oracle.best_estimate_per_index().items(), key=lambda kv: -kv[1][0])[:25]
     top_compounds = [
         {"index": int(i), "smiles": objective.smiles_at(int(i)),
@@ -348,6 +379,7 @@ def run_screening_campaign(
         ledger=oracle.ledger.as_dict(),
         overrides=[o.as_dict() for o in getattr(reviewer, "overrides", [])],
         manifest=manifest, tool_calls=registry.log_as_dicts(), top_compounds=top_compounds,
+        oracle=oracle,
     )
 
     if out_dir:

@@ -103,16 +103,30 @@ footer{color:var(--faint);font-size:.78rem;border-top:1px solid var(--line);padd
 <body>
 <div class="wrap">
 <header>
-  <h1>Docking Bench</h1>
-  <p class="lede">A virtual-screening campaign and a real docking calculation, side by side. The right
-  panel is the output of an agentic active-learning run over a library of real molecules; the left is a
-  rigid-body docking engine running in your browser against a crystal structure.</p>
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+  <h1 data-i18n="title">Docking Bench</h1>
+  <div class="row" id="langPicker" style="gap:4px"></div>
+</div>
+  <p class="lede" data-i18n-html="lede"></p>
+
+<div class="panel" id="howtoPanel" style="grid-column:1/-1">
+  <h2 data-i18n="howto_title">What this is, and how to read it</h2>
+  <p class="lede" style="font-size:.88rem" data-i18n-html="howto_intro"></p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px">
+    <div><h3 data-i18n="howto_dock_h"></h3><p class="note" data-i18n-html="howto_dock_b"></p></div>
+    <div><h3 data-i18n="howto_camp_h"></h3><p class="note" data-i18n-html="howto_camp_b"></p></div>
+    <div><h3 data-i18n="howto_dec_h"></h3><p class="note" data-i18n-html="howto_dec_b"></p></div>
+  </div>
+  <p class="note" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"
+     data-i18n-html="howto_caveat"></p>
+</div>
+
 </header>
 
 <div class="cols">
   <div class="panel">
     <div class="row" style="justify-content:space-between">
-      <h2 id="structTitle">Structure</h2>
+      <h2 id="structTitle" data-i18n="struct_title">Structure</h2>
       <div class="row" id="structTabs"></div>
     </div>
     <div id="viewport">
@@ -120,10 +134,10 @@ footer{color:var(--faint);font-size:.78rem;border-top:1px solid var(--line);padd
       <div class="vp-status" id="vpStatus">loading&hellip;</div>
     </div>
     <div class="row">
-      <button id="btnDock" class="primary" disabled>Dock selected compound</button>
-      <button id="btnValidate" disabled>Redock crystal ligand</button>
-      <button id="btnSurface" class="sel">Pocket surface</button>
-      <button id="btnReset">Reset view</button>
+      <button id="btnDock" class="primary" data-i18n="btn_dock" disabled>Dock selected compound</button>
+      <button id="btnValidate" data-i18n="btn_validate" disabled>Redock crystal ligand</button>
+      <button id="btnSurface" class="sel" data-i18n="btn_surface">Pocket surface</button>
+      <button id="btnReset" data-i18n="btn_reset">Reset view</button>
     </div>
     <div class="scoreline" id="scoreLine"><span style="color:var(--faint)">No pose computed yet.</span></div>
     <p class="note" id="dockNote">Vina-style scoring terms on precomputed interaction grids, searched by a
@@ -149,32 +163,63 @@ footer{color:var(--faint);font-size:.78rem;border-top:1px solid var(--line);padd
 
   <div class="panel">
     <div class="row" style="justify-content:space-between">
-      <h2>Screening campaign</h2>
+      <h2 data-i18n="camp_title">Screening campaign</h2>
       <div class="row" id="targetTabs"></div>
     </div>
     <p id="targetDesc" class="mono" style="font-size:.74rem;color:var(--faint)"></p>
     <div class="metrics" id="metrics"></div>
-    <div><h3 style="margin-bottom:8px">Where the budget went</h3><div class="ladder" id="ladder"></div></div>
+    <div><h3 style="margin-bottom:8px" data-i18n="budget_went">Where the budget went</h3><div class="ladder" id="ladder"></div></div>
     <div>
-      <h3 style="margin-bottom:8px">Shortlist &mdash; what the campaign would hand a chemist</h3>
+      <h3 style="margin-bottom:8px" data-i18n="shortlist_h">Shortlist &mdash; what the campaign would hand a chemist</h3>
       <div class="tbl-wrap" style="max-height:330px;overflow-y:auto">
-        <table><thead><tr><th>Compound</th><th class="num">Est.</th><th class="num">True</th>
-        <th>Verdict</th><th></th></tr></thead><tbody id="cmpBody"></tbody></table>
+        <table><thead><tr><th data-i18n="th_compound">Compound</th><th class="num" data-i18n="th_est">Est.</th><th class="num" data-i18n="th_true">True</th>
+        <th data-i18n="th_verdict">Verdict</th><th></th></tr></thead><tbody id="cmpBody"></tbody></table>
       </div>
     </div>
     <details><summary>Round-by-round decisions</summary>
       <div class="tbl-wrap" style="max-height:260px;overflow-y:auto;margin-top:4px">
-        <table><thead><tr><th class="num">#</th><th>Method</th><th class="num">n</th><th class="num">Cost</th>
+        <table><thead><tr><th class="num">#</th><th data-i18n="th_method">Method</th><th class="num">n</th><th class="num" data-i18n="th_cost">Cost</th>
         <th class="num">Recall</th></tr></thead><tbody id="roundBody"></tbody></table></div>
       <p style="font-size:.76rem;color:var(--faint);margin-top:9px" id="rationaleNote"></p>
     </details>
     <details><summary>Medicinal-chemistry vetoes</summary>
       <div><div class="tbl-wrap" style="max-height:220px;overflow-y:auto;margin-top:4px">
-      <table><thead><tr><th>Compound</th><th>Reason rejected</th></tr></thead><tbody id="vetoBody"></tbody></table></div>
+      <table><thead><tr><th data-i18n="th_compound">Compound</th><th data-i18n="th_reason">Reason rejected</th></tr></thead><tbody id="vetoBody"></tbody></table></div>
       <p style="font-size:.76rem;color:var(--faint);margin-top:9px">A rule-based stand-in for expert triage:
       RDKit's PAINS substructure alerts plus property limits. Every veto is logged, and vetoed compounds are
       not proposed again.</p></div>
     </details>
+  </div>
+
+  <div class="panel" id="decisionsPanel" style="grid-column:1/-1">
+    <div class="row" style="justify-content:space-between">
+      <h2 data-i18n="dec_title">What the campaign decided</h2>
+    </div>
+    <p class="lede" style="font-size:.88rem" data-i18n-html="dec_lede"></p>
+
+    <h3 data-i18n="dec_1_h">1 &middot; Two ways to pick the shortlist, same evidence</h3>
+    <p class="note" data-i18n-html="dec_1_help"></p>
+    <p class="note" id="slCaption"></p>
+    <div class="metrics" id="slRecalls"></div>
+    <div class="tbl-wrap" id="slCompare" style="max-height:240px;overflow-y:auto">
+      <table><thead><tr><th data-i18n="th_verdict">Verdict</th><th class="num" data-i18n="th_measured">Measured</th><th class="num" data-i18n="th_posterior">Posterior</th>
+      <th class="num" data-i18n="th_true">True</th><th data-i18n="th_really">Really?</th><th data-i18n="th_smiles">SMILES</th></tr></thead><tbody id="slBody"></tbody></table>
+    </div>
+    <p class="note" id="slNote"></p>
+
+    <h3 style="margin-top:6px" data-i18n="dec_2_h">2 &middot; Does spending more always help?</h3>
+    <p class="note" data-i18n-html="dec_2_help"></p>
+    <div class="row" id="curveTabs"></div>
+    <div id="slCurves"></div>
+    <p class="note" id="curveNote"></p>
+
+    <h3 style="margin-top:6px" data-i18n="dec_3_h">3 &middot; One budget, several candidate targets</h3>
+    <p class="lede" style="font-size:.84rem" data-i18n-html="dec_3_lede"></p>
+    <p class="note" data-i18n-html="dec_3_help"></p>
+    <div class="row" id="pfTabs"></div>
+    <div class="metrics" id="pfMetrics"></div>
+    <div id="pfChart"></div>
+    <p class="note" id="pfNote"></p>
   </div>
 </div>
 
@@ -194,6 +239,8 @@ footer{color:var(--faint);font-size:.78rem;border-top:1px solid var(--line);padd
 </div>
 
 <script src="./vendor/3Dmol-min.js"></script>
+<script src="./i18n.js"></script>
 <script src="./app.js"></script>
+<script src="./decisions.js"></script>
 </body>
 </html>
