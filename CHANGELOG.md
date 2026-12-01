@@ -1,5 +1,79 @@
 # Changelog
 
+## 0.7.0
+
+There is a real docking engine in the loop, and the assumption underneath every
+negative result in this repository has finally been tested.
+
+### A docking engine, not a noise model -- `src/docking.py`
+
+Every version before this measured through `evaluators.py`, which takes a true
+value and adds Gaussian noise. A reader opening the code looking for a docking
+program did not find one.
+
+This is a Python port of `viewer/dock.js`: a precomputed energy grid over the
+pocket, RDKit conformers as rigid bodies, Monte-Carlo restarts with local
+refinement, and the published Vina functional form.
+
+Validated the way a docking engine has to be -- remove imatinib from ABL1 and
+make it find its own position again. **9 of 10 runs under 2 A at 80 restarts**,
+landing at 0.18-0.31 A and scoring better than the crystal pose. The failures
+score far worse, so a failed search is visible without the answer key; there is
+a test asserting that, because it is what makes best-of-restarts valid.
+
+It is the Vina *scoring form*, not AutoDock Vina the program: rigid conformers,
+torsional freedom approximated by docking several of them. Not interchangeable
+with Vina's own numbers, and said so in the module docstring.
+
+`src/real_evaluator.py` puts it behind the existing interface, so a campaign
+measures by docking with no change to any planner, surrogate, acquisition
+function or provenance record. Cost is timed rather than declared.
+
+### The test that could have invalidated the project -- `src/disagreement.py`
+
+`evaluators.py` models every method as a noisy view of one shared truth. Under
+that model a cheap method is a blurrier copy of an expensive one, and buying
+many cheap measurements almost has to win -- which is what every
+method-selection experiment here concluded. So the conclusion might have
+belonged to the model rather than to screening.
+
+Now testable: run two scoring functions over the same poses, regress one on the
+other, and try to predict the residual **from the molecule**. Noise cannot be
+predicted; systematic bias can. 500 real compounds, docked:
+
+| method A | method B | relationship | residual R2 |
+|---|---|---|---:|
+| Vina | Vinardo | two tunings of one scoring form | 0.023 |
+| Vina | 2D similarity | structure- vs ligand-based | 0.090 |
+| Vinardo | 2D similarity | structure- vs ligand-based | 0.106 |
+
+**The disagreement becomes more systematic as the methods become less alike.**
+The gradient is the finding and it is in the direction the criticism predicted.
+It is not a clean verdict -- the cross-class numbers straddle the 0.10
+threshold, and two points either side of a line chosen in advance prove little.
+The ordering survives; the labels do not.
+
+Consequence, stated plainly: the headline negative is **weakened but not
+overturned**. It was measured across a ladder spanning method classes, under an
+assumption that looks worse across classes. The assumption is least safe exactly
+where the ladder is most interesting.
+
+### A bug the first version of the test did not catch
+
+`_RealEvaluator` had fidelity 1.0, so `Evaluator.measure` returned the
+objective's true value exactly and **both rungs handed back the same number** --
+the ladder was one method wearing two labels. Every test passed; the campaign
+ran; every value was finite. The test that caught it asserts the oracle returns
+each method's *own* score and that the two differ. Fidelity is now measured as
+each method's agreement with the truth convention rather than assumed.
+
+### Tests: 99 -> 126
+
+New: `test_docking.py` (12, including the redocking validation),
+`test_disagreement.py` (6, validated against hand-built worlds where the answer
+is known in advance), `test_real_evaluator.py` (9).
+
+
 ## 0.6.0
 
 The simulator is gone from the questions it could distort, one v0.5.0 claim is

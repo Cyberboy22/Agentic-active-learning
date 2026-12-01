@@ -15,19 +15,19 @@ acquisition function or provenance record. Cost is timed, not declared.
 src/disagreement.py tests the assumption everything else rests on: that every
 method is a noisy view of one shared truth. Over 500 real compounds --
 
-  Vina vs Vinardo      (two tunings of one scoring form)  residual R2 0.023
-  Vina vs 2D-similarity (structure- vs ligand-based)      residual R2 0.090
-  Vinardo vs 2D-similarity                                residual R2 0.106
+  Vina vs Vinardo          (two tunings of one scoring form)  residual R2 0.023
+  Vina vs 2D-similarity    (structure- vs ligand-based)       residual R2 0.090
+  Vinardo vs 2D-similarity                                    residual R2 0.106
 
 The disagreement becomes more systematic as the methods become less alike.
 The gradient is the finding; the cross-class values straddle the 0.10
 threshold, so the ordering survives and the binary labels do not. The headline
-negative result is weakened, not overturned: it was measured across a ladder
-spanning method classes, under an assumption that degrades across classes.
+negative result is weakened, not overturned.
 
 Fixed: _RealEvaluator had fidelity 1.0, so both rungs returned the objective's
 true value and the ladder was one method wearing two labels. Every test passed
-and every value was finite. The new test asserts each rung returns its own
-score and that the two differ.
+and every value was finite.
+
+Also removes commitmsg.txt, committed to the repo root by accident.
 
 Tests 99 -> 126.

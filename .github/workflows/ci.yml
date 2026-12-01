@@ -37,6 +37,12 @@ jobs:
         run: python tests/test_portfolio.py
       - name: Real-data tests (measured scores, tie-aware metric)
         run: python tests/test_real_data.py
+      - name: Docking engine (redocking validation, scoring functions)
+        run: python tests/test_docking.py
+      - name: Disagreement analysis (validated on known worlds)
+        run: python tests/test_disagreement.py
+      - name: Real-evaluator seam (campaign measures by docking)
+        run: python tests/test_real_evaluator.py
       - name: Smoke-run a campaign and a screening campaign
         run: |
           python run.py --planner heuristic --objective branin --budget 24 --out /tmp/smoke

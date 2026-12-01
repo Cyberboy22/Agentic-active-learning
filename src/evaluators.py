@@ -244,9 +244,18 @@ class MultiFidelityOracle:
         ev = self.ladder[evaluator_name]
         self.ledger.spend(ev)
         rho = ev.fidelity_for(homogeneity)
-        z = ev.measure(self._z(float(self.objective.true_values[index])), self._rng,
-                       homogeneity)
-        value = self._unz(z)
+        measure_index = getattr(ev, "measure_index", None)
+        if measure_index is not None:
+            # An evaluator backed by a real instrument measures the compound
+            # itself. The simulated path below takes the objective's true value
+            # and degrades it, which for a real method would return the answer
+            # key instead of that method's own opinion -- and would make every
+            # rung on a real ladder return the same number.
+            value = float(measure_index(int(index)))
+        else:
+            z = ev.measure(self._z(float(self.objective.true_values[index])), self._rng,
+                           homogeneity)
+            value = self._unz(z)
         # The *effective* fidelity is recorded, not the rung's nominal one: it
         # is what the measurement was actually worth, and it is what the
         # surrogate weights and the posterior shortlist must reason with.

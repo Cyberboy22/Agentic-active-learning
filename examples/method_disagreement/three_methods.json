@@ -1,0 +1,44 @@
+{
+  "vina_vs_vinardo": {
+    "n": 500,
+    "pearson": 0.7926772488511925,
+    "spearman": 0.7672215328861315,
+    "top_k_overlap": 0.76,
+    "k": 25,
+    "slope": 0.8318401182202875,
+    "residual_r2": 0.022800180581660112,
+    "systematic": false,
+    "residual_normality_p": 2.372934482485035e-08,
+    "residual_variance_ratio": 1.0688058475205546,
+    "threshold": 0.1,
+    "verdict": "The disagreement is consistent with independent noise around a shared signal: molecular features predict the residual with a held-out R^2 of 0.023, which is no better than predicting its mean. On this evidence the model in evaluators.py is an adequate description of how these two methods differ."
+  },
+  "vina_vs_2D-similarity": {
+    "n": 500,
+    "pearson": 0.17935851424550608,
+    "spearman": 0.13125469822438704,
+    "top_k_overlap": 0.16,
+    "k": 25,
+    "slope": 0.005917447334833669,
+    "residual_r2": 0.08988180153436687,
+    "systematic": false,
+    "residual_normality_p": 2.1201616290234183e-07,
+    "residual_variance_ratio": 1.411991354745322,
+    "threshold": 0.1,
+    "verdict": "The disagreement is consistent with independent noise around a shared signal: molecular features predict the residual with a held-out R^2 of 0.090, which is no better than predicting its mean. On this evidence the model in evaluators.py is an adequate description of how these two methods differ."
+  },
+  "vinardo_vs_2D-similarity": {
+    "n": 500,
+    "pearson": 0.1677288816492998,
+    "spearman": 0.13831705174504547,
+    "top_k_overlap": 0.2,
+    "k": 25,
+    "slope": 0.005273230879334891,
+    "residual_r2": 0.10598314441152168,
+    "systematic": true,
+    "residual_normality_p": 5.431719480035156e-08,
+    "residual_variance_ratio": 1.2977970236238652,
+    "threshold": 0.1,
+    "verdict": "The disagreement between these two methods is systematic, not noise. Molecular features predict the residual with a held-out R^2 of 0.106, meaning the methods are reliably wrong about *different compounds* rather than equally vague about all of them. The shared-truth model in evaluators.py does not describe this, and results that depend on it have to be read as results about that model."
+  }
+}

@@ -48,8 +48,9 @@ pip install -e ".[chem]"          # rdkit comes with the chem extra
 
 python run.py --planner heuristic --objective concrete          # box campaign
 python run_screening.py --target egfr --planner cascade         # screening campaign
-for t in pipeline screening shortlist cost_models portfolio real_data; do \
-    python tests/test_$t.py; done                                 # 99 tests
+for t in pipeline screening shortlist cost_models portfolio real_data \
+         docking disagreement real_evaluator; do \
+    python tests/test_$t.py; done                                # 126 tests
 ```
 
 Everything runs offline. No API key, no network, no docking engine required.
@@ -220,6 +221,94 @@ should go to accuracy instead. It also suggests the shortlist should be built
 from a model's posterior rather than from raw measurements, which this
 framework does not currently do. Reproduce with
 `python experiments/cost_sensitivity.py --seeds 3`.
+
+## There is a real docking engine in the loop now
+
+The honest criticism of every version before this one: `evaluators.py` takes a
+true value and adds Gaussian noise. That is a *model* of measurement. A reader
+opening the code looking for a docking program did not find one, and no amount
+of orchestration around a noise model answers a question about docking.
+
+`src/docking.py` is a Python port of the engine in `viewer/dock.js`: a
+precomputed energy grid over the pocket, RDKit conformers as rigid bodies,
+Monte-Carlo restarts with local refinement, and the published Vina functional
+form — two gaussians, repulsion, hydrophobic, hydrogen-bond, over surface
+distances.
+
+**It is validated the way a docking engine has to be.** Take imatinib out of
+ABL1 (PDB 1iep) and make it find its own position again:
+
+| restarts | recovered under 2 Å | best RMSD | time |
+|---:|---:|---:|---:|
+| 20 | 6/10 | 0.20 Å | 1.9 s |
+| 80 | **9/10** | 0.18 Å | 7.5 s |
+
+The successful runs land at 0.2–0.3 Å and score *better* than the crystal pose.
+The failures score far worse (−0.05 to −10 against −21), so a failed search is
+visible without the answer key — which is why taking the best score across
+restarts works, and there is a test asserting exactly that.
+
+**What it is not.** This is the Vina *scoring form*, not AutoDock Vina the
+program. The ligand is rigid within a conformer, with torsional freedom
+approximated by docking several conformers. The numbers are not interchangeable
+with Vina's own output.
+
+`src/real_evaluator.py` puts it behind the existing evaluator interface, so a
+campaign measures by docking with **no change to any planner, acquisition
+function, surrogate or provenance record**. That is the domain-agnostic claim,
+demonstrated instead of asserted. Cost is timed, not declared.
+
+```bash
+python tests/test_docking.py          # includes the redocking validation
+python experiments/method_disagreement.py --compounds 500
+```
+
+---
+
+## The question that could have invalidated everything
+
+`evaluators.py` says every method is a noisy view of one shared truth:
+`y = ρz + √(1−ρ²)·noise`. Under that model a cheap method is a *blurrier copy*
+of an expensive one — two methods are never right about different compounds,
+only vaguer about all of them. And under that model, buying many cheap
+measurements almost has to win, which is what every method-selection experiment
+here concluded.
+
+So the conclusion might belong to the model rather than to screening. With a
+real engine this is finally testable: run two scoring functions over the **same
+poses**, regress one on the other, and try to predict the residual **from the
+molecule**. Independent noise cannot be predicted. Systematic bias can.
+
+500 real compounds, docked into the ABL1 pocket:
+
+| method A | method B | relationship | residual R² | verdict |
+|---|---|---|---:|---|
+| Vina | Vinardo | two tunings of one scoring form | 0.023 | noise-like |
+| Vina | 2D similarity | structure- vs ligand-based | 0.090 | borderline |
+| Vinardo | 2D similarity | structure- vs ligand-based | 0.106 | systematic |
+
+**The disagreement becomes more systematic as the methods become less alike.**
+That gradient is the finding, and it is in the direction the criticism
+predicted. It is *not* a clean verdict: the two cross-class numbers straddle the
+0.10 threshold, and two measurements either side of a line chosen in advance
+prove little. What survives is the ordering, not the labels.
+
+What it means for the rest of this repository:
+
+1. For methods that differ the way Vina and Vinardo do, the model is adequate.
+2. For methods that differ the way docking and retrieval do, it is doubtful —
+   and the evaluator ladder spans exactly that range. **The assumption is least
+   safe precisely where the ladder is most interesting.**
+3. So the headline negative — `always_docking` beats every adaptive strategy —
+   is **weakened but not overturned**. It was measured across method classes
+   under an assumption that looks worse across classes. That does not make the
+   opposite true; it means the result is less settled than it reads.
+
+The way to settle it is to stop generating the cheap rungs and measure them.
+Full analysis in
+[`examples/method_disagreement/report.md`](examples/method_disagreement/report.md).
+
+---
 
 ## Measured docking scores, and a result that did not survive them
 
@@ -797,6 +886,9 @@ src/
   cost_models.py          synthetic vs literature-calibrated ladders, with sources
   portfolio.py            targets as arms: one budget across many candidate targets
   real_data.py            measured AutoDock Vina scores; the simulator's replacement
+  docking.py              a real docking engine: grid, conformers, pose search
+  real_evaluator.py       campaigns that measure by docking instead of by noise
+  disagreement.py         is the shared-truth model right? the test that can fail
   human.py                reviewer channel: PAINS alerts, property triage, overrides
   campaign.py             the box campaign loop
   screening_campaign.py   the pool-based, cost-budgeted campaign loop
@@ -811,7 +903,7 @@ site/                     deployed page; decisions.js draws the decision panels,
                           "how to read this" explanations
 slurm/                    array job that exercises checkpoint/resume
 tools/                    viewer + decision data export, browser tests
-tests/                    99 tests, plus 38 browser checks in real Chrome
+tests/                    126 tests, plus 38 browser checks in real Chrome
 ```
 
 ## Licence

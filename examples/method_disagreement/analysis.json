@@ -1,0 +1,18 @@
+{
+  "n": 500,
+  "pearson": 0.7926772488511925,
+  "spearman": 0.7672215328861315,
+  "top_k_overlap": 0.76,
+  "k": 25,
+  "slope": 0.8318401182202875,
+  "residual_r2": 0.022800180581660112,
+  "systematic": false,
+  "residual_normality_p": 2.372934482485035e-08,
+  "residual_variance_ratio": 1.0688058475205546,
+  "threshold": 0.1,
+  "verdict": "The disagreement is consistent with independent noise around a shared signal: molecular features predict the residual with a held-out R^2 of 0.023, which is no better than predicting its mean. On this evidence the model in evaluators.py is an adequate description of how these two methods differ.",
+  "implied": {
+    "corr_ab": 0.7926772488511925,
+    "symmetric_rho": 0.8903242380454396
+  }
+}
